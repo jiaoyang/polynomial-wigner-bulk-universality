@@ -35,7 +35,7 @@ def ours (m : Name) :=
 def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)
   let mut roots : Array Import := #[{module := `PolynomialWigner_Paper}]
-  if args.contains "--all" then roots := roots.push {module := `PolynomialWigner}
+  if args.contains "all" then roots := roots.push {module := `PolynomialWigner}
   let env ← importModules roots {}
   let mut imports := #[]
   let mut decls : Std.HashMap Name ConstantInfo := {}
@@ -99,7 +99,7 @@ def main():
     output.write_text(driver(), encoding="utf-8")
     command = ["lake", "env", "lean", "--run", str(output)]
     if args.all:
-        command.append("--all")
+        command.append("all")
     subprocess.run(command, check=True)
     if args.all:
         modules = set(Path(".lake/replayed-modules.txt").read_text(encoding="utf-8").splitlines())

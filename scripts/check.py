@@ -15,7 +15,7 @@ def run(log, command, required=()):
     with (LOGS / log).open("w", encoding="utf-8") as handle:
         proc = subprocess.run(command, stdout=handle, stderr=subprocess.STDOUT)
     text = (LOGS / log).read_text(encoding="utf-8")
-    if (proc.returncode or re.search(r"(?i)\b(?:panic|error):|uses .sorry.|sorryAx", text)
+    if (proc.returncode or re.search(r"(?i)\b(?:panic\b|error:)|uses .sorry.|sorryAx", text)
             or not all(item in text for item in required)):
         print("\n".join(text.splitlines()[-30:]), file=sys.stderr)
         raise SystemExit(f"Check failed. See {LOGS / log}")
