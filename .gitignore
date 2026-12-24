@@ -1,0 +1,15 @@
+# Lean and Lake caches
+.lake/
+*.olean
+*.ilean
+*.olean.hash
+*.ilean.hash
+
+# Local checks and editor files
+.verification-runs/
+__pycache__/
+*.pyc
+.DS_Store
+._*
+.vscode/
+.idea/
