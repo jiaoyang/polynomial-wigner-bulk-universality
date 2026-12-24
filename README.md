@@ -50,10 +50,15 @@ library roots, so the separate `lake build` above is optional.
 python3 scripts/check.py
 ```
 
-Fresh logs go to `.lake/verification/`. The recorded run is available here.
+Fresh logs go to `.lake/verification/`. The recorded check passed on a clean
+checkout with Lean 4.19.0. It used cached mathlib dependencies, rebuilt both
+libraries and Bourgade–Huang from source, and replayed **14,887 theorem
+constants** across 1,540 modules. Of these, 1,336 theorem constants belong to
+`PolynomialWigner_Paper`.
 
-1. [Build](audit/Build.log) compiles both libraries. Some supporting files and
-   the Bourgade–Huang dependency emit linter warnings.
+1. The [build log](audit/Build.log) covers all 1,138 local library modules and
+   402 Bourgade–Huang modules. The supporting library and dependency emitted
+   linter warnings. The paper library compiled without warnings.
 2. [Proof audit](audit/Verify.log) checks the transitive axioms of 85 declarations.
    [Verify.lean](audit/Verify.lean) requires specified proof dependencies and
    rejects six shortcuts from the earlier development.

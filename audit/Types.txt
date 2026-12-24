@@ -1,0 +1,1017 @@
+PolynomialWigner.Paper45.levelInvariant {k : ℕ} {p : PolynomialWigner.NCPolynomial k}
+  (L : PolynomialWigner.Paper45.Realization p) (h : PolynomialWigner.Paper45.Minimal L) (z : ℂ)
+  (hz : z ≠ PolynomialWigner.constantTerm p) :
+  Matrix.det (L.P.constant z) ≠ 0 ∧
+    let A := fun r => Matrix.toLin' ((L.P.constant z)⁻¹ * L.P.K r);
+    let b := fun i => (L.P.constant z)⁻¹ i 0;
+    PolynomialWigner.DescriptorReachable A b ∧ PolynomialWigner.Observable A (LinearMap.proj 0)
+PolynomialWigner.Paper45.noCommonKernel {k : ℕ} {p : PolynomialWigner.NCPolynomial k}
+  (L : PolynomialWigner.Paper45.Realization p) (h : PolynomialWigner.Paper45.Minimal L)
+  (hn : PolynomialWigner.Nonconstant p) (w : Fin (Fintype.card (Fin L.d) + 1) → ℂ)
+  (hK : ∀ (r : Fin k), Matrix.mulVec (L.P.K r) w = 0) : w = 0
+PolynomialWigner.Paper45.minimalExists {k : ℕ} (p : PolynomialWigner.NCPolynomial k) :
+  PolynomialWigner.Paper45.Existence p
+PolynomialWigner.Paper45.schurIdentities.{u_1} {k : ℕ} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p) (C₀ : ℝ) :
+  ∃ C,
+    0 < C ∧
+      ∀ (N : ℕ) [inst : NeZero N] (X : Fin k → Matrix (Fin N) (Fin N) ℂ),
+        (∀ (r : Fin k), (X r).conjTranspose = X r) →
+          (∀ (r : Fin k), ‖X r‖ ≤ C₀) → ∀ (z : ℂ), z.im ≠ 0 → PolynomialWigner.Paper45.SchurIdentities S X z C
+PolynomialWigner.Paper45.physicalMDE {k : ℕ} {p : PolynomialWigner.NCPolynomial k}
+  (L : PolynomialWigner.Paper45.Realization p) (hp : PolynomialWigner.SelfAdjointPolynomial p) :
+  let S := L.S.fockSchurRealization hp;
+  (∀ (z : ℂ), z.im ≠ 0 → AnalyticAt ℂ S.M z) ∧
+    (∀ (z : ℂ), S.M (star z) = Matrix.conjTranspose (S.M z)) ∧
+      (∀ (z : ℂ), 0 < z.im → (PolynomialWigner.hermitianImag (S.M z)).PosSemidef) ∧
+        (∀ (z : ℂ), z.im ≠ 0 → S.M z 0 0 = ∫ (x : ℝ), (↑x - z)⁻¹ ∂↑(PolynomialWigner.fockSpectralLaw p hp)) ∧
+          (∀ (z : ℂ), z.im ≠ 0 → Matrix.det (S.M z) ≠ 0 ∧ (S.M z)⁻¹ = L.P.constant z - L.P.variance (S.M z)) ∧
+            Matrix.conjTranspose S.limit = S.limit ∧ (fun z => S.M z - S.limit) =O[Filter.cocompact ℂ] fun z => z⁻¹
+PolynomialWigner.Paper45.boundaryValues {k d : ℕ} {P : PolynomialWigner.Pencil k d} (D : PolynomialWigner.DysonData P)
+  {E δ C x : ℝ} (hC : 0 < C) (h : PolynomialWigner.Paper45.StripR D E δ C) (hh : PolynomialWigner.UpperHolomorphic D)
+  (hx : |x - E| < δ) (μ : MeasureTheory.Measure ℝ) (hst : ∀ (z : ℂ), 0 < z.im → D.M z 0 0 = ∫ (t : ℝ), (↑t - z)⁻¹ ∂μ) :
+  let M := PolynomialWigner.dysonBoundaryValue D x;
+  let Q := PolynomialWigner.hermitianImag M;
+  Filter.Tendsto (fun η => D.M (↑x + ↑η * Complex.I)) (nhdsWithin 0 (Set.Ioi 0)) (nhds M) ∧
+    Filter.Tendsto (fun η => D.M (↑x - ↑η * Complex.I)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (Matrix.conjTranspose M)) ∧
+      (∀ (η : ℝ), 0 < η → ‖D.M (↑x + ↑η * Complex.I) - M‖ ≤ C ^ 3 * η) ∧
+        AnalyticAt ℝ (PolynomialWigner.dysonBoundaryValue D) x ∧
+          IsUnit M ∧
+            M⁻¹ = P.constant ↑x - P.variance M ∧
+              PolynomialWigner.StableWithBound (P.stability M M) C ∧
+                PolynomialWigner.StableWithBound (P.stability (Matrix.conjTranspose M) (Matrix.conjTranspose M)) C ∧
+                  Q = M * P.variance Q * Matrix.conjTranspose M ∧
+                    Q = Matrix.conjTranspose M * P.variance Q * M ∧
+                      (Q 0 0).re = Real.pi * PolynomialWigner.stieltjesBoundaryDensity μ x
+PolynomialWigner.Paper45.twoPoint {k : ℕ} {p : PolynomialWigner.NCPolynomial k}
+  (L : PolynomialWigner.Paper45.Realization p) (hp : PolynomialWigner.SelfAdjointPolynomial p) (E : ℝ)
+  (b : PolynomialWigner.BoundaryData (Fintype.card (Fin L.d)))
+  (hr : PolynomialWigner.Paper45.PaperRegular (PolynomialWigner.Paper45.branch L hp) E b) :
+  ∃ r h K, PolynomialWigner.Paper45.TwoPoint (PolynomialWigner.Paper45.branch L hp) E r h K
+PolynomialWigner.Paper45.genericR {k : ℕ} {p : PolynomialWigner.NCPolynomial k}
+  (L : PolynomialWigner.Paper45.Realization p) (hp : PolynomialWigner.SelfAdjointPolynomial p) :
+  ∃ T, T.Finite ∧ ∀ E ∉ T, PolynomialWigner.ConditionR (PolynomialWigner.Paper45.branch L hp) E
+PolynomialWigner.Paper45.irreducibleS {k : ℕ} {p : PolynomialWigner.NCPolynomial k}
+  (L : PolynomialWigner.Paper45.Realization p) (hp : PolynomialWigner.SelfAdjointPolynomial p) (E y : ℝ)
+  (hy : PolynomialWigner.Paper45.BulkAt p hp E y)
+  (hR : PolynomialWigner.ConditionR (PolynomialWigner.Paper45.branch L hp) E)
+  (hi : PolynomialWigner.NormalizedIrreducible L.P E) :
+  let D := PolynomialWigner.Paper45.branch L hp;
+  let b := PolynomialWigner.physicalBoundaryData D E;
+  PolynomialWigner.RegularAt D E b ∧
+    Matrix.PosDef b.P ∧ b.sigma = y ∧ PolynomialWigner.MatrixTupleIrreducible fun r => b.plus * L.P.K r
+PolynomialWigner.Paper45.detIdentity.{u_1, u_2} {k : ℕ} {p : PolynomialWigner.NCPolynomial k} {R : Type u_1}
+  {n : Type u_2} [CommRing R] [Algebra ℂ R] [Fintype n] [DecidableEq n] [IsDomain R]
+  (L : PolynomialWigner.Paper45.Realization p) (z : ℂ) (hz : z ≠ PolynomialWigner.constantTerm p)
+  (X : Fin k → Matrix n n R) :
+  PolynomialWigner.Paper45.monicDet (fun r => (L.P.constant z)⁻¹ * L.P.K r) X =
+    (PolynomialWigner.evalStarAlgebra (PolynomialWigner.Paper45.normalizedLevel p z) X).det
+PolynomialWigner.Paper45.freeBertini {k : ℕ} (p : PolynomialWigner.NCPolynomial k)
+  (h : PolynomialWigner.Noncomposite p) :
+  ∃ T, T.Finite ∧ ∀ z ∉ T, Irreducible (p - (algebraMap ℂ (PolynomialWigner.NCPolynomial k)) z)
+PolynomialWigner.Paper45.genericAtoms {k : ℕ} (f : PolynomialWigner.NCPolynomial k) (hf : Irreducible f)
+  (h₁ : PolynomialWigner.constantTerm f = 1) : ∃ N, ∀ n ≥ N, Irreducible (PolynomialWigner.Paper45.genericDet f n)
+PolynomialWigner.Paper45.allSizeNilpotence {k m : ℕ} (A : Fin k → Matrix (Fin m) (Fin m) ℂ)
+  (h : ∀ (n : ℕ) (X : Fin k → Matrix (Fin n) (Fin n) ℂ), (1 - ∑ r, (A r).kronecker (X r)).det ≠ 0) :
+  ∃ n, PolynomialWigner.JointlyNilpotentAt A n
+PolynomialWigner.Paper45.normalizedIrreducible {k : ℕ} (p : PolynomialWigner.NCPolynomial k) :
+  PolynomialWigner.Paper45.IrreducibilityAtLevels p
+PolynomialWigner.Paper45.genericRS {k : ℕ} (p : PolynomialWigner.NCPolynomial k)
+  (hp : PolynomialWigner.SelfAdjointPolynomial p) (hnc : PolynomialWigner.Noncomposite p)
+  (L : PolynomialWigner.Paper45.Realization p) (hm : PolynomialWigner.Paper45.Minimal L) :
+  ∃ T,
+    T.Finite ∧
+      ∀ E ∉ T,
+        ∀ (y : ℝ),
+          PolynomialWigner.Paper45.BulkAt p hp E y →
+            ∃ b, PolynomialWigner.RegularAt (PolynomialWigner.Paper45.branch L hp) E b ∧ Matrix.PosDef b.P
+PolynomialWigner.Paper45.oneLaw.{u_1, u_2} {k : ℕ} {β : BourgadeHuang.Beta} {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {κ : Type u_2} [Fintype κ] [DecidableEq κ]
+  {L : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : L.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (W : PolynomialWigner.WignerInput k β Ω μ) (E : ℝ)
+  (hR : PolynomialWigner.ConditionR (S.fockSchurRealization hp).dysonData E) :
+  ∃ r, 0 < r ∧ PolynomialWigner.Paper45.OneLaw W (S.fockSchurRealization hp).dysonData E r
+PolynomialWigner.Paper45.defectIdentities {k d N : ℕ} {P : PolynomialWigner.Pencil k d}
+  (D : PolynomialWigner.DysonData P) (X : Fin k → Matrix (Fin N) (Fin N) ℂ) (hN : 0 < N) (z w : ℂ) (hz : z.im ≠ 0)
+  (hu : IsUnit (P.evaluate z X)) (A T : PolynomialWigner.InternalMatrix d)
+  (ht : PolynomialWigner.Paper45.IsSolution D z w A T) :
+  let G := PolynomialWigner.Paper45.mean (P.physicalResolvent z X);
+  let H := PolynomialWigner.Paper45.mean (P.physicalResolvent w X);
+  let Y := PolynomialWigner.Paper45.mean (P.physicalTwoResolvent z w X A);
+  P.stability (D.M z) (D.M z) (G - D.M z) =
+      D.M z * P.variance (G - D.M z) * (G - D.M z) +
+        D.M z * PolynomialWigner.Paper45.mean (PolynomialWigner.Paper45.underOne P X z) ∧
+    P.stability (D.M z) (D.M w) (Y - T) =
+      D.M z * A * (H - D.M w) + D.M z * P.variance (G - D.M z) * Y + D.M z * P.variance Y * (H - D.M w) +
+        D.M z * PolynomialWigner.Paper45.mean (PolynomialWigner.Paper45.underTwo P X z w A)
+PolynomialWigner.Paper45.priorBounds.{u_1, u_2} {k : ℕ} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p) {β : BourgadeHuang.Beta}
+  {Ω : Type u_2} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]
+  (W : PolynomialWigner.WignerInput k β Ω μ) (E : ℝ)
+  (hr : PolynomialWigner.ConditionR (S.fockSchurRealization hp).dysonData E) :
+  ∃ r R C,
+    0 < r ∧
+      0 < R ∧
+        1 ≤ C ∧
+          ∀ (γ : ℝ),
+            0 < γ →
+              γ ≤ 1 →
+                ∃ G,
+                  PolynomialWigner.Paper45.HighProbability μ G ∧
+                    ∀ (N : ℕ),
+                      ∀ ω ∈ G N,
+                        0 < N ∧
+                          (∀ (l : Fin k), ‖W.X N l ω‖ ≤ R) ∧
+                            ∀ (z : ℂ),
+                              |z.re - E| ≤ r →
+                                ↑N ^ (γ - 1) ≤ |z.im| →
+                                  |z.im| ≤ 1 →
+                                    let T := (P.evaluate z fun l => W.X N l ω)⁻¹;
+                                    PolynomialWigner.Paper45.PriorBounds T |z.im| C ∧
+                                      PolynomialWigner.Paper45.PriorBounds T.conjTranspose |z.im| C
+PolynomialWigner.Paper45.covarianceIdentities {k d N : ℕ} (P : PolynomialWigner.Pencil k d)
+  (Z A B : Matrix (Fin N) (Fin N) (PolynomialWigner.InternalMatrix d)) :
+  (↑N)⁻¹ • ∑ r, ∑ i, ∑ j, PolynomialWigner.Paper45.ordered P r i j * Z * PolynomialWigner.Paper45.ordered P r j i =
+      PolynomialWigner.physicalLift (P.variance (PolynomialWigner.physicalBlockMean (↑N)⁻¹ Z)) ∧
+    (↑N)⁻¹ • ∑ r, ∑ i, ∑ j, PolynomialWigner.Paper45.ordered P r i j * Z * PolynomialWigner.Paper45.ordered P r i j =
+        (↑N)⁻¹ • ∑ r, PolynomialWigner.physicalLift (P.K r) * Z.transpose * PolynomialWigner.physicalLift (P.K r) ∧
+      (∀ (r : Fin k) (i j : Fin N),
+          PolynomialWigner.Paper45.ntr (PolynomialWigner.Paper45.ordered P r i j * Z) =
+            (↑N)⁻¹ * (P.K r * Z j i).trace) ∧
+        ∀ (rev : Bool),
+          let s :=
+            (↑N)⁻¹ *
+              ∑ r,
+                ∑ i,
+                  ∑ j,
+                    PolynomialWigner.Paper45.ntr (PolynomialWigner.Paper45.ordered P r i j * A) *
+                      PolynomialWigner.Paper45.ntr
+                        ((if rev = true then PolynomialWigner.Paper45.ordered P r j i
+                          else PolynomialWigner.Paper45.ordered P r i j) *
+                          B);
+          s = 1 / ↑N ^ 3 * ∑ r, PolynomialWigner.Paper45.pairing (P.K r) A B rev ∧
+            ‖s‖ ≤
+              (∑ r, PolynomialWigner.matrixHilbertSchmidt (P.K r) ^ 2) / ↑N ^ 3 *
+                (PolynomialWigner.blockHilbertSchmidt A * PolynomialWigner.blockHilbertSchmidt B)
+PolynomialWigner.Paper45.chainBounds {d N : ℕ} {η C w : ℝ} {G : PolynomialWigner.Paper45.Full d N}
+  (h : PolynomialWigner.Paper45.Chain η C G w) :
+  (∀ (i j : Fin N), ‖PolynomialWigner.physicalBlocks G i j‖ ≤ PolynomialWigner.Paper45.chainConstant d C * w) ∧
+    PolynomialWigner.rectangularHS G ≤ PolynomialWigner.Paper45.chainConstant d C * √(↑N / η) * w ∧
+      ∑ i, ∑ j, ‖PolynomialWigner.physicalBlocks G i j‖ ≤
+        ↑N * (PolynomialWigner.Paper45.chainConstant d C * √(↑N / η) * w)
+PolynomialWigner.Paper45.derivativeCuts {N d k : ℕ} {η C M : ℝ} (P : PolynomialWigner.Pencil k d) (z : ℂ)
+  (A B K : PolynomialWigner.InternalMatrix d) (L : PolynomialWigner.Paper45.PairMatrix d N)
+  (hL : PolynomialWigner.Paper45.Valid L)
+  (h : ∀ (s : Bool), PolynomialWigner.Paper45.Point (PolynomialWigner.Paper45.invs L s) η C) (hN : 1 ≤ ↑N * η)
+  (ha : ‖A‖ ≤ 1) (hb : ‖B‖ ≤ M) (hz : ‖P.constant z‖ ≤ M) (l : List Bool) :
+  (∀ (s : Bool),
+      let f := fun i j =>
+        PolynomialWigner.Paper45.along (PolynomialWigner.Paper45.orderedPair K i j)
+          (PolynomialWigner.Paper45.entryTest A B (PolynomialWigner.Paper45.delta K i j s)) l L;
+      PolynomialWigner.Paper45.Main η C K (l.length + 1)
+          (PolynomialWigner.Paper45.termCount PolynomialWigner.SupportedResolventWord.regular l.length) (M / η) f ∧
+        ∀ (i j : Fin N), ‖f i j‖ ≤ PolynomialWigner.Paper45.pCost K C M l.length / (↑N * η)) ∧
+    (0 < l.length →
+      let g := PolynomialWigner.Paper45.mainPart P z A B (PolynomialWigner.Paper45.invs L) K l;
+      let e := PolynomialWigner.Paper45.splitPart P A B L K l;
+      PolynomialWigner.Paper45.Main η C K l.length (PolynomialWigner.Paper45.mainCount l.length)
+          (PolynomialWigner.Paper45.mainCost P C M / η ^ 2) g ∧
+        ∀ (i j : Fin N),
+          ‖e i j‖ ≤ PolynomialWigner.Paper45.splitConstant P K C M l.length / (↑N ^ 2 * η ^ 3) ∧
+            PolynomialWigner.Paper45.along (PolynomialWigner.Paper45.orderedPair K i j)
+                  (PolynomialWigner.Paper45.fluctuation P z A B) l L =
+                g i j - e i j ∧
+              PolynomialWigner.Paper45.along (PolynomialWigner.Paper45.orderedPair K i j)
+                    (fun T => star (PolynomialWigner.Paper45.fluctuation P z A B T)) l L =
+                  star (g i j) - star (e i j) ∧
+                ‖PolynomialWigner.Paper45.along (PolynomialWigner.Paper45.orderedPair K i j)
+                        (PolynomialWigner.Paper45.fluctuation P z A B) l L‖ ≤
+                    PolynomialWigner.Paper45.yCost P K C M l.length / (↑N * η ^ 2) ∧
+                  ‖PolynomialWigner.Paper45.along (PolynomialWigner.Paper45.orderedPair K i j)
+                        (fun T => star (PolynomialWigner.Paper45.fluctuation P z A B T)) l L‖ ≤
+                    PolynomialWigner.Paper45.yCost P K C M l.length / (↑N * η ^ 2))
+PolynomialWigner.Paper45.productParity.{u_1, u_2} {α : Type u_1} {ι : Type u_2} (i j : ι) (hij : i ≠ j)
+  (p : PolynomialWigner.Paper45.Cycle α) (ys : List (PolynomialWigner.Paper45.Cycle α)) :
+  let n := p.rest.length + (List.map PolynomialWigner.Paper45.Cycle.insertions ys).sum;
+  let cuts := List.flatMap PolynomialWigner.Paper45.Cycle.links (p :: ys);
+  PolynomialWigner.Paper45.offCount cuts % 2 = (n + 1) % 2 ∧
+    (n = 2 → ∃ t ∈ cuts, PolynomialWigner.Paper45.site i j t.2.1 ≠ PolynomialWigner.Paper45.site i j t.2.2)
+PolynomialWigner.Paper45.entryRemainder.{u_1, u_2} {k : ℕ} {β : BourgadeHuang.Beta} {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} {κ : Type u_2} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (W : PolynomialWigner.WignerInput k β Ω μ) [MeasureTheory.IsProbabilityMeasure μ] (E : ℝ)
+  (hr : PolynomialWigner.ConditionR (S.fockSchurRealization hp).dysonData E) :
+  ∃ r,
+    0 < r ∧
+      ∀ (γ : ℝ),
+        0 < γ →
+          γ ≤ 1 →
+            ∀ (M : ℝ) (m n D : ℕ),
+              let L := PolynomialWigner.Paper45.truncation (m + n) D;
+              ∀ᶠ (N : ℕ) in Filter.atTop,
+                ∀ (z w : ℂ),
+                  PolynomialWigner.Paper45.Pair E r 1 γ N z w →
+                    ∀ (A B : PolynomialWigner.InternalMatrix (Fintype.card κ)),
+                      ‖A‖ ≤ 1 →
+                        ‖B‖ ≤ M →
+                          ∑ v,
+                              ‖PolynomialWigner.Paper45.remainder W L (PolynomialWigner.Paper45.tests P z w A B m n)
+                                  v‖ ≤
+                            (↑N ^ D)⁻¹
+PolynomialWigner.Paper45.higherCumulants.{u_1, u_2} {k : ℕ} {β : BourgadeHuang.Beta} {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {κ : Type u_2} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (W : PolynomialWigner.WignerInput k β Ω μ) (E : ℝ)
+  (hr : PolynomialWigner.ConditionR (S.fockSchurRealization hp).dysonData E) :
+  ∃ r,
+    0 < r ∧
+      ∀ (γ : ℝ),
+        0 < γ →
+          γ ≤ 1 →
+            ∀ (M : ℝ),
+              (∀ (m n L : ℕ),
+                  ∃ H,
+                    0 ≤ H ∧
+                      ∀ (D : ℕ),
+                        ∀ᶠ (N : ℕ) in Filter.atTop,
+                          ∀ (z w : ℂ),
+                            PolynomialWigner.Paper45.Pair E r 1 γ N z w →
+                              ∀ (A B : PolynomialWigner.InternalMatrix (Fintype.card κ)),
+                                ‖A‖ ≤ 1 →
+                                  ‖B‖ ≤ M →
+                                    ‖PolynomialWigner.Paper45.nonlinear W L
+                                          (PolynomialWigner.Paper45.tests P z w A B m n)‖ ≤
+                                      H *
+                                          ∑ i ∈ Finset.range (m + n + 1),
+                                            PolynomialWigner.Paper45.psi N (PolynomialWigner.Paper45.height z w) ^
+                                                (i + 1) *
+                                              PolynomialWigner.Paper45.moment W P N z w A B (m + n - i) +
+                                        (↑N ^ D)⁻¹) ∧
+                ∀ (L : ℕ),
+                  ∃ H,
+                    0 ≤ H ∧
+                      ∀ᶠ (N : ℕ) in Filter.atTop,
+                        ∀ (z w : ℂ),
+                          PolynomialWigner.Paper45.Pair E r 1 γ N z w →
+                            ∀ (A B : PolynomialWigner.InternalMatrix (Fintype.card κ)),
+                              ‖A‖ ≤ 1 →
+                                ‖B‖ ≤ M →
+                                  ‖PolynomialWigner.Paper45.nonlinear W L
+                                        (PolynomialWigner.Paper45.tests P z w A B 0 0)‖ ≤
+                                    H * PolynomialWigner.Paper45.gainRate N (PolynomialWigner.Paper45.height z w)
+PolynomialWigner.Paper45.fluctuationMoment.{u_1, u_2} {k : ℕ} {β : BourgadeHuang.Beta} {Ω : Type u_1}
+  [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {κ : Type u_2} [Fintype κ]
+  [DecidableEq κ] {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (W : PolynomialWigner.WignerInput k β Ω μ) (E : ℝ)
+  (hr : PolynomialWigner.ConditionR (S.fockSchurRealization hp).dysonData E) :
+  let D := (S.fockSchurRealization hp).dysonData;
+  ∃ r,
+    0 < r ∧
+      ∀ (γ : ℝ),
+        0 < γ →
+          γ ≤ 1 →
+            ∀ (j : ℕ),
+              ∃ K,
+                0 < K ∧
+                  ∀ᶠ (N : ℕ) in Filter.atTop,
+                    ∀ (z w : ℂ),
+                      PolynomialWigner.Paper45.Pair E r 1 γ N z w →
+                        ∀ (A C : PolynomialWigner.InternalMatrix (Fintype.card κ)),
+                          ‖A‖ ≤ 1 →
+                            ‖C‖ ≤ 1 →
+                              Measurable (PolynomialWigner.Paper45.markedTrace W D N z w A C) ∧
+                                MeasureTheory.Integrable
+                                    (fun ω => ‖PolynomialWigner.Paper45.markedTrace W D N z w A C ω‖ ^ (2 * j)) μ ∧
+                                  ∫ (ω : Ω), ‖PolynomialWigner.Paper45.markedTrace W D N z w A C ω‖ ^ (2 * j) ∂μ ≤
+                                    K * PolynomialWigner.Paper45.psi N (PolynomialWigner.Paper45.height z w) ^ (2 * j)
+PolynomialWigner.Paper45.twoLaw.{u_1, u_2} {k : ℕ} {β : BourgadeHuang.Beta} {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {κ : Type u_2} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (W : PolynomialWigner.WignerInput k β Ω μ) (E : ℝ) {b : PolynomialWigner.BoundaryData (Fintype.card κ)}
+  (hr : PolynomialWigner.Paper45.PaperRegular (S.fockSchurRealization hp).dysonData E b) :
+  let D := (S.fockSchurRealization hp).dysonData;
+  ∃ r h, PolynomialWigner.Paper45.ValidStrip D E r h ∧ PolynomialWigner.Paper45.TwoLaw W D E r h
+PolynomialWigner.Paper45.regularHS.{u_1, u_2} {k : ℕ} {β : BourgadeHuang.Beta} {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} {E r h K C : ℝ} {κ : Type u_2} [Fintype κ] [DecidableEq κ]
+  {Q : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : Q.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  {D : PolynomialWigner.DysonData Q} (W : PolynomialWigner.WignerInput k β Ω μ) {R : ℝ}
+  (H : PolynomialWigner.Paper45.TwoPoint D E r h K) (J : PolynomialWigner.Paper45.Joint W D E r h C R) (hc : 1 ≤ C) :
+  ∃ B,
+    0 ≤ B ∧
+      ∀ (γ ε : ℝ),
+        0 < γ →
+          γ ≤ 1 →
+            0 < ε →
+              ∃ G,
+                PolynomialWigner.Paper45.HighProbability μ G ∧
+                  ∀ᶠ (N : ℕ) in Filter.atTop,
+                    ∀ ω ∈ G N, PolynomialWigner.Paper45.Strong D E r h γ C B (↑N ^ ε) fun i => W.X N i ω
+PolynomialWigner.Paper45.regularMean.{u_1, u_2} {k : ℕ} {β : BourgadeHuang.Beta} {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {κ : Type u_2} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (W : PolynomialWigner.WignerInput k β Ω μ) (E : ℝ) {b : PolynomialWigner.BoundaryData (Fintype.card κ)}
+  (hr : PolynomialWigner.Paper45.PaperRegular (S.fockSchurRealization hp).dysonData E b) :
+  let D := (S.fockSchurRealization hp).dysonData;
+  ∃ r h,
+    PolynomialWigner.Paper45.ValidStrip D E r h ∧
+      PolynomialWigner.Paper45.TwoLaw W D E r h ∧ PolynomialWigner.Paper45.MeanLaw W D E r h
+PolynomialWigner.Paper45.regularCoordinates.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] {N : ℕ} (x : Fin N → ℝ)
+  (η : ℝ) (V : Matrix (α × Fin N) (Fin N) ℂ) (Q : Matrix α α ℂ) (o : α) (hq : Q o o ≠ 0)
+  (hV : ∀ (i j : Fin N), PolynomialWigner.physicalOverlap V i j o o = if i = j then 1 else 0) :
+  (∀ (a b : α),
+      (Q * PolynomialWigner.regularCoordinate Q o a b).trace = 0 ∧
+        PolynomialWigner.regularCoordinate Q o a b =
+            PolynomialWigner.Paper45.centered Q (Matrix.stdBasisMatrix b a 1) o ∧
+          ∀ (i j : Fin N),
+            (V.conjTranspose * (PolynomialWigner.regularCoordinate Q o a b).kronecker 1 * V) j i =
+              PolynomialWigner.physicalOverlap V i j a b - (if i = j then 1 else 0) * (Q a b / Q o o)) ∧
+    PolynomialWigner.Paper45.windowError x η V Q o =
+        ∑ a, ∑ b, PolynomialWigner.Paper45.testMass x η V (PolynomialWigner.regularCoordinate Q o a b) ∧
+      ∀ (B : Matrix α α ℂ),
+        PolynomialWigner.Paper45.testMass x η V (PolynomialWigner.Paper45.centered Q B o) ≤
+          ↑(Fintype.card α) * ‖B‖ ^ 2 * PolynomialWigner.Paper45.windowError x η V Q o
+PolynomialWigner.Paper45.globalOverlaps.{u_1} {k : ℕ} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (C₀ : ℝ) :
+  ∃ C,
+    0 < C ∧
+      ∀ (N : ℕ) [inst : NeZero N] (X : Fin k → Matrix (Fin N) (Fin N) ℂ),
+        (∀ (r : Fin k), ‖X r‖ ≤ C₀) →
+          ∀ (U : Matrix (Fin N) (Fin N) ℂ),
+            U.conjTranspose * U = 1 → PolynomialWigner.Paper45.GlobalBounds (S.schurLift X * U) C
+PolynomialWigner.Paper45.weakQUE.{u_1, u_2} {k : ℕ} {β : BourgadeHuang.Beta} {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {κ : Type u_2} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (W : PolynomialWigner.WignerInput k β Ω μ) (E : ℝ) {b : PolynomialWigner.BoundaryData (Fintype.card κ)}
+  (hr : PolynomialWigner.Paper45.PaperRegular (S.fockSchurRealization hp).dysonData E b) :
+  (∀ (N : ℕ), MeasureTheory.Integrable (PolynomialWigner.Paper45.actualError S hp W E b.P N) μ) ∧
+    ∀ (ξ : ℝ),
+      0 < ξ →
+        ∃ C,
+          0 ≤ C ∧
+            ∀ (N : ℕ),
+              0 < N → ∫ (ω : Ω), PolynomialWigner.Paper45.actualError S hp W E b.P N ω ∂μ ≤ C * ↑N ^ (-1 / 5 + ξ)
+PolynomialWigner.Paper45.microBounds.{u_1, u_2} {k : ℕ} {β : BourgadeHuang.Beta} {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {κ : Type u_2} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (W : PolynomialWigner.WignerInput k β Ω μ) (E : ℝ) {b : PolynomialWigner.BoundaryData (Fintype.card κ)}
+  (hr : PolynomialWigner.Paper45.PaperRegular (S.fockSchurRealization hp).dysonData E b) (T : Set ℂ) (ht : IsCompact T)
+  (hoff : ∀ w ∈ T, w.im ≠ 0) {ξ : ℝ} (hx : 0 < ξ) (hx' : ξ < 1 / 10) :
+  PolynomialWigner.Paper45.JetMoments W P ∧
+    (∀ (q N : ℕ),
+        0 < N →
+          MeasureTheory.Integrable (fun ω => PolynomialWigner.scaledEntryEnvelope N (W.entryTuple N ω) ^ q) μ ∧
+            ∫ (ω : Ω), PolynomialWigner.scaledEntryEnvelope N (W.entryTuple N ω) ^ q ∂μ ≤
+              PolynomialWigner.Paper45.envelopeCost W q * ↑N ^ (q + 2 * (q + 1))) ∧
+      ∃ R C M L,
+        0 < R ∧
+          1 ≤ C ∧
+            0 < M ∧
+              0 < L ∧
+                (∃ G,
+                    PolynomialWigner.Paper45.HighProbability μ G ∧
+                      ∀ (N : ℕ),
+                        ∀ ω ∈ G N, PolynomialWigner.Paper45.Micro hp P E b T ξ R C M L (fun i => W.X N i ω) ⋯) ∧
+                  ∃ B,
+                    0 ≤ B ∧
+                      ∃ s,
+                        ∀ᶠ (N : ℕ) in Filter.atTop, ∀ (ω : Ω), PolynomialWigner.Paper45.Whole hp P E b T ξ M B s W N ω
+PolynomialWigner.Paper45.schwingerDyson.{u_1, u_2} {k : ℕ} {β : BourgadeHuang.Beta} {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {κ : Type u_2} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (W : PolynomialWigner.WignerInput k β Ω μ) (E : ℝ) {b : PolynomialWigner.BoundaryData (Fintype.card κ)}
+  (hr : PolynomialWigner.Paper45.PaperRegular (S.fockSchurRealization hp).dysonData E b)
+  (hreal : β = BourgadeHuang.Beta.one → PolynomialWigner.RealCoefficients p) (n : ℕ) (T : Set ℂ) (ht : IsCompact T)
+  (hoff : ∀ w ∈ T, w.im ≠ 0) (c : ℝ) (hc : c < 1 / 2) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ∀ w ∈ T,
+      ∀ (v : Fin n → ℂ),
+        (∀ (j : Fin n), v j ∈ T) →
+          MeasureTheory.Integrable (PolynomialWigner.Paper45.sdAt P hp W E b N w v) μ ∧
+            ‖∫ (ω : Ω), PolynomialWigner.Paper45.sdAt P hp W E b N w v ω ∂μ‖ ≤ 3 * ↑N ^ (-c)
+PolynomialWigner.Paper45.profile.{u_1, u_2} {k : ℕ} {β : BourgadeHuang.Beta} {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} {κ : Type u_2} [Fintype κ] [DecidableEq κ]
+  {Q : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  [MeasureTheory.IsProbabilityMeasure μ] (S : Q.PolynomialSchurRealization p)
+  (hp : PolynomialWigner.SelfAdjointPolynomial p) (W : PolynomialWigner.WignerInput k β Ω μ) (E : ℝ)
+  {b : PolynomialWigner.BoundaryData (Fintype.card κ)}
+  (hr : PolynomialWigner.Paper45.PaperRegular (S.fockSchurRealization hp).dysonData E b) (T : Set ℂ) (ht : IsCompact T)
+  (hoff : ∀ w ∈ T, w.im ≠ 0) {ξ : ℝ} (hx : 0 < ξ) (hx' : ξ < 1 / 10) :
+  ∃ R C M L J A B,
+    0 < R ∧
+      1 ≤ C ∧
+        0 < M ∧
+          0 < L ∧
+            0 < J ∧
+              0 ≤ A ∧
+                0 ≤ B ∧
+                  ∃ G,
+                    PolynomialWigner.Paper45.HighProbability μ G ∧
+                      ∀ᶠ (N : ℕ) in Filter.atTop,
+                        ∀ ω ∈ G N, PolynomialWigner.Paper45.Profiles S hp W E b T ξ R C M L J A B N ω
+PolynomialWigner.Paper45.quadraticReduction.{u_1, u_2} {k : ℕ} {β : BourgadeHuang.Beta} {Ω : Type u_1}
+  [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {κ : Type u_2} [Fintype κ]
+  [DecidableEq κ] {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (W : PolynomialWigner.WignerInput k β Ω μ) (E : ℝ) {b : PolynomialWigner.BoundaryData (Fintype.card κ)}
+  (hr : PolynomialWigner.Paper45.PaperRegular (S.fockSchurRealization hp).dysonData E b) (T : Set ℂ) (ht : IsCompact T)
+  (hoff : ∀ w ∈ T, w.im ≠ 0) {ξ : ℝ} (hx : 0 < ξ) (hx' : ξ < 1 / 10) :
+  (∀ (s : ℂ), PolynomialWigner.Paper45.quad P (↑E) (b.U + s • b.P) = (s ^ 2 + 1) • (P.variance b.P * b.P)) ∧
+    ∃ R C M L J A B,
+      0 < R ∧
+        1 ≤ C ∧
+          0 < M ∧
+            0 < L ∧
+              0 < J ∧
+                0 ≤ A ∧
+                  0 ≤ B ∧
+                    ∃ G,
+                      PolynomialWigner.Paper45.HighProbability μ G ∧
+                        ∀ᶠ (N : ℕ) in Filter.atTop,
+                          ∀ ω ∈ G N,
+                            PolynomialWigner.Paper45.Profiles S hp W E b T ξ R C M L J A B N ω ∧
+                              PolynomialWigner.Paper45.Reduced S hp W E b T ξ
+                                (PolynomialWigner.Paper45.quadraticCost P E b C M B) N ω
+PolynomialWigner.Paper45.spectralCorrections.{u_1} {k : ℕ} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) {β : BourgadeHuang.Beta} (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (hr : β = BourgadeHuang.Beta.one → PolynomialWigner.RealCoefficients p) (R : ℝ) :
+  ∃ B,
+    0 < B ∧
+      ∀ (N : ℕ) [inst : NeZero N] (X : Fin k → Matrix (Fin N) (Fin N) ℂ)
+        (hX : ∀ (i : Fin k), (X i).conjTranspose = X i),
+        (β = BourgadeHuang.Beta.one → ∀ (i : Fin k) (a b : Fin N), star (X i a b) = X i a b) →
+          (∀ (i : Fin k), ‖X i‖ ≤ R) →
+            ∃ U,
+              PolynomialWigner.Paper45.CorrectionBasis S hp β X hX U ∧
+                let V := S.schurLift X * U;
+                let x := PolynomialWigner.Paper45.eigen hp X hX;
+                (∀ (σ : ℝ), 0 < σ → PolynomialWigner.Paper45.SpectralErrors P β X V x σ B) ∧
+                  ∀ (E : ℝ) (b : PolynomialWigner.BoundaryData (Fintype.card κ)) (T : Set ℂ) (ξ C M L : ℝ),
+                    0 < ξ →
+                      1 ≤ C →
+                        0 < M →
+                          PolynomialWigner.Paper45.Micro hp P E b T ξ R C M L X hX →
+                            PolynomialWigner.Paper45.Background P β X V x E b T ξ
+                              (PolynomialWigner.Paper45.bgCost P b B C M ξ)
+PolynomialWigner.Paper45.corrections.{u_1, u_2} {k : ℕ} {β : BourgadeHuang.Beta} {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {κ : Type u_2} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (W : PolynomialWigner.WignerInput k β Ω μ) (E : ℝ) {b : PolynomialWigner.BoundaryData (Fintype.card κ)}
+  (hr : PolynomialWigner.Paper45.PaperRegular (S.fockSchurRealization hp).dysonData E b)
+  (hreal : β = BourgadeHuang.Beta.one → PolynomialWigner.RealCoefficients p) (T : Set ℂ) (ht : IsCompact T)
+  (hoff : ∀ w ∈ T, w.im ≠ 0) {ξ : ℝ} (hx : 0 < ξ) (hx' : ξ < 1 / 10) :
+  ∃ R C M L H K,
+    0 < R ∧
+      1 ≤ C ∧
+        0 < M ∧
+          0 < L ∧
+            ∃ G,
+              PolynomialWigner.Paper45.HighProbability μ G ∧
+                ∀ᶠ (N : ℕ) in Filter.atTop,
+                  ∀ ω ∈ G N,
+                    let X := fun i => W.X N i ω;
+                    let hX := ⋯;
+                    PolynomialWigner.Paper45.Micro hp P E b T ξ R C M L X hX ∧
+                      PolynomialWigner.Paper45.Reduced S hp W E b T ξ H N ω ∧
+                        PolynomialWigner.Paper45.Corrected P β X (PolynomialWigner.Paper45.eigen hp X hX) E b T
+                          (K *
+                            PolynomialWigner.Paper45.corrRate N ξ
+                              (PolynomialWigner.Paper45.actualError S hp W E b.P N ω))
+PolynomialWigner.Paper45.loopRate.{u_1, u_2} {k : ℕ} {β : BourgadeHuang.Beta} {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {κ : Type u_2} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (W : PolynomialWigner.WignerInput k β Ω μ) (E : ℝ) {b : PolynomialWigner.BoundaryData (Fintype.card κ)}
+  (hr : PolynomialWigner.Paper45.PaperRegular (S.fockSchurRealization hp).dysonData E b)
+  (L : PolynomialWigner.SpectralRealization W p)
+  (hreal : β = BourgadeHuang.Beta.one → PolynomialWigner.RealCoefficients p) :
+  PolynomialWigner.Paper45.LoopRate μ β (PolynomialWigner.scaledParticles L E b.sigma) b.center
+PolynomialWigner.Paper45.characterization.{u_1} (β : ℚ) (hβ : 0 < β) {Ω : Type u_1} [MeasurableSpace Ω]
+  (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (X : ℕ → Ω → BourgadeHuang.AnchoredCountingState)
+  (hX : ∀ (N : ℕ), Measurable (X N)) (hm : ∀ (N q : ℕ), MeasureTheory.Integrable (fun ω => ‖(↑(X N ω)).2‖ ^ q) μ)
+  (h : BourgadeHuang.RationalBulk.VanishingHierarchy μ (↑β) X) :
+  BourgadeHuang.VagueLawConverges μ (fun N ω => (↑(X N ω)).1) ↑(BourgadeHuang.RationalBulk.sineBetaLaw β hβ)
+PolynomialWigner.Paper45.regularEnergy.{u, u_1} {k : ℕ} {p : PolynomialWigner.NCPolynomial k} {κ : Type u_1} [Fintype κ]
+  [DecidableEq κ] {P : PolynomialWigner.Pencil k (Fintype.card κ)} {β : BourgadeHuang.Beta} {Ω : Type u}
+  [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (W : PolynomialWigner.WignerInput k β Ω μ) (hreal : β = BourgadeHuang.Beta.one → PolynomialWigner.RealCoefficients p)
+  (E y : ℝ) (hy : PolynomialWigner.Paper45.BulkAt p hp E y) (b : PolynomialWigner.BoundaryData (Fintype.card κ))
+  (hr : PolynomialWigner.Paper45.PaperRegular (S.fockSchurRealization hp).dysonData E b) :
+  BourgadeHuang.VagueLawConverges μ
+    (PolynomialWigner.canonicalScaledProcess (PolynomialWigner.canonicalSpectralRealization W p hp) E y).configuration
+    ↑(BourgadeHuang.RationalBulk.sineBetaLaw (PolynomialWigner.betaRational β) ⋯)
+PolynomialWigner.Paper45.bulk.{u} {k : ℕ} (p : PolynomialWigner.NCPolynomial k)
+  (hp : PolynomialWigner.SelfAdjointPolynomial p) (hnc : PolynomialWigner.Noncomposite p) :
+  ∃ T,
+    T.Finite ∧
+      ∀ (β : BourgadeHuang.Beta),
+        (β = BourgadeHuang.Beta.one → PolynomialWigner.RealCoefficients p) →
+          ∀ E ∉ T,
+            ∀ (y : ℝ),
+              PolynomialWigner.Paper45.BulkAt p hp E y →
+                ∀ (Ω : Type u) [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                  [inst_1 : MeasureTheory.IsProbabilityMeasure μ] (W : PolynomialWigner.WignerInput k β Ω μ),
+                  BourgadeHuang.VagueLawConverges μ
+                    (PolynomialWigner.canonicalScaledProcess (PolynomialWigner.canonicalSpectralRealization W p hp) E
+                        y).configuration
+                    ↑(BourgadeHuang.RationalBulk.sineBetaLaw (PolynomialWigner.betaRational β) ⋯)
+PolynomialWigner.Paper45.genericDetIdentity {k : ℕ} {p : PolynomialWigner.NCPolynomial k}
+  (L : PolynomialWigner.Paper45.Realization p) (z : ℂ) (hz : z ≠ PolynomialWigner.constantTerm p) (m : ℕ) :
+  PolynomialWigner.Paper45.monicDet (fun r => (L.P.constant z)⁻¹ * L.P.K r)
+      (PolynomialWigner.Paper45.genericTuple k m) =
+    PolynomialWigner.Paper45.genericDet (PolynomialWigner.Paper45.normalizedLevel p z) m
+PolynomialWigner.Paper45.absoluteIrreducible.{u_1} {k d : ℕ} {K : Type u_1} [Field K] [Algebra ℂ K]
+  (A : Fin k → Matrix (Fin d) (Fin d) ℂ) (hi : PolynomialWigner.Paper45.SimpleTuple A) :
+  PolynomialWigner.Paper45.SimpleTuple fun r => (A r).map ⇑(algebraMap ℂ K)
+PolynomialWigner.Paper45.polynomialCertificate.{u_1} {k : ℕ} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+  (p : PolynomialWigner.NCPolynomial k) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (b : PolynomialWigner.PolynomialMinimalState p)
+  (hN : ∀ (r : Fin k), (PolynomialWigner.polynomialMinimalTuple p r) b = 0)
+  (hb : (PolynomialWigner.polynomialReciprocalOutput p) b = 1)
+  (hr : PolynomialWigner.DescriptorReachable (PolynomialWigner.polynomialReciprocalTuple p) b)
+  (ho :
+    PolynomialWigner.Observable (PolynomialWigner.polynomialReciprocalTuple p)
+      (PolynomialWigner.polynomialReciprocalOutput p))
+  (hs :
+    ∀ (w : List (Fin k)),
+      (PolynomialWigner.polynomialReciprocalOutput p)
+          ((PolynomialWigner.wordProduct (PolynomialWigner.polynomialReciprocalTuple p) w) b) =
+        star
+          ((PolynomialWigner.polynomialReciprocalOutput p)
+            ((PolynomialWigner.wordProduct (PolynomialWigner.polynomialReciprocalTuple p) w.reverse) b)))
+  (B : Basis κ ℂ ↥(LinearMap.ker (PolynomialWigner.polynomialReciprocalOutput p))) :
+  Nonempty ((PolynomialWigner.polynomialMinimalPencil p hp b hb hr hs B).PolynomialSchurRealization p)
+PolynomialWigner.Paper45.Incidence.divisorAnalysis.{u_1} {k d n : ℕ} {K : Type u_1} [Field K] [Algebra ℂ K]
+  (f : PolynomialWigner.Paper45.EntryRing k n →ₐ[ℂ] K) (A : Fin k → PolynomialWigner.Paper45.Incidence.Mat d d ℂ)
+  (hi : PolynomialWigner.Paper45.SimpleTuple A) (hn : d * d + 1 < n) (g h : PolynomialWigner.Paper45.EntryRing k n)
+  (hg : g ≠ 0) (hM : PolynomialWigner.Paper45.monicDet A (PolynomialWigner.Paper45.genericTuple k n) = g * h)
+  (hker : ∀ (x : PolynomialWigner.Paper45.EntryRing k n), f x = 0 ↔ g ∣ x)
+  (hc : PolynomialWigner.Paper45.Incidence.Clears f.toRingHom) :
+  f h ≠ 0 ∧
+    ∃ Y,
+      Matrix.map Y ⇑f =
+          PolynomialWigner.Paper45.Incidence.action (PolynomialWigner.Paper45.Incidence.extend A) (Matrix.map Y ⇑f) *
+            Matrix.map (PolynomialWigner.Paper45.Incidence.inputs k n) ⇑f ∧
+        ∃ C,
+          PolynomialWigner.Paper45.Incidence.action (PolynomialWigner.Paper45.Incidence.extend A) (Matrix.map Y ⇑f) *
+              C =
+            1
+PolynomialWigner.Paper45.Incidence.pathDichotomy {k n d : ℕ} {A : Fin k → PolynomialWigner.Paper45.Incidence.Mat d d ℂ}
+  (hd : 0 < d) (u v : PolynomialWigner.Paper45.EntryRing k n)
+  (he : PolynomialWigner.Paper45.monicDet A (PolynomialWigner.Paper45.genericTuple k n) = u * v)
+  (P Q : PolynomialWigner.Paper45.Incidence.Point A n) :
+  (PolynomialWigner.Paper45.Incidence.evalTuple P.H) u = 0 ∨ (PolynomialWigner.Paper45.Incidence.evalTuple Q.H) v = 0
+PolynomialWigner.Paper45.realCompression.{u_1} {N k : ℕ} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (X : Fin k → Matrix (Fin N) (Fin N) ℂ)
+  (hp : PolynomialWigner.SelfAdjointPolynomial p) (hr : PolynomialWigner.RealCoefficients p)
+  (hX : ∀ (r : Fin k), (X r).conjTranspose = X r) (hR : ∀ (r : Fin k) (i j : Fin N), star (X r i j) = X r i j)
+  (r : Fin k) (a b i j : Fin N) :
+  let C := (S.schurLift X).conjTranspose * PolynomialWigner.Paper45.perturb (P.K r) a b * S.schurLift X;
+  star (C i j) = C i j
+PolynomialWigner.Paper45.projectedSymmetry.{u_1} {N k : ℕ} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (X : Fin k → Matrix (Fin N) (Fin N) ℂ)
+  (hp : PolynomialWigner.SelfAdjointPolynomial p) (hX : ∀ (i : Fin k), (X i).conjTranspose = X i) {z : ℂ}
+  (hr : PolynomialWigner.RealCoefficients p) (hR : ∀ (i : Fin k) (a b : Fin N), star (X i a b) = X i a b)
+  (hz : z.im ≠ 0) (r : Fin k) :
+  let G := P.physicalResolvent z X;
+  let T :=
+    P.internalTraceMatrix r (G * PolynomialWigner.physicalLift (PolynomialWigner.distinguished (Fintype.card κ)) * G);
+  T.transpose = T
+PolynomialWigner.Paper45.characterizationUniform.{u_1} (β : ℚ) (hβ : 0 < β) {Ω : Type u_1} [MeasurableSpace Ω]
+  (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (X : ℕ → Ω → BourgadeHuang.AnchoredCountingState)
+  (hX : ∀ (N : ℕ), Measurable (X N)) (hm : ∀ (N q : ℕ), MeasureTheory.Integrable (fun ω => ‖(↑(X N ω)).2‖ ^ q) μ)
+  (h : PolynomialWigner.Paper45.BH.UniformLoops μ (↑β) X) :
+  BourgadeHuang.VagueLawConverges μ (fun N ω => (↑(X N ω)).1) ↑(BourgadeHuang.RationalBulk.sineBetaLaw β hβ)
+PolynomialWigner.Paper45.basisWindow.{u_1} {N k : ℕ} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (X : Fin k → Matrix (Fin N) (Fin N) ℂ) {β : BourgadeHuang.Beta}
+  (hp : PolynomialWigner.SelfAdjointPolynomial p) (hX : ∀ (i : Fin k), (X i).conjTranspose = X i)
+  {U : Matrix (Fin N) (Fin N) ℂ} (hu : PolynomialWigner.Paper45.CorrectionBasis S hp β X hX U) (hn : 0 < N) (E : ℝ)
+  (b : PolynomialWigner.BoundaryData (Fintype.card κ)) :
+  PolynomialWigner.Paper45.win (PolynomialWigner.Paper45.eigen hp X hX) E b (S.schurLift X * U) =
+    PolynomialWigner.Paper45.win (PolynomialWigner.Paper45.eigen hp X hX) E b (S.overlapEigenvectors hp X hX)
+PolynomialWigner.Paper45.vanishing_of_rate.{u_1} {k : ℕ} {β : BourgadeHuang.Beta} {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {W : PolynomialWigner.WignerInput k β Ω μ}
+  {p : PolynomialWigner.NCPolynomial k} (L : PolynomialWigner.SpectralRealization W p) (E σ center : ℝ)
+  (process : PolynomialWigner.ScaledProcess L E σ)
+  (h : PolynomialWigner.Paper45.LoopRate μ β (PolynomialWigner.scaledParticles L E σ) center) :
+  BourgadeHuang.VanishingAnchoredHierarchy μ β (PolynomialWigner.scaledAnchoredState L E σ center process)
+PolynomialWigner.Paper45.Micro.correction.{u_2} {N k : ℕ} {β : BourgadeHuang.Beta} {E C J L M R ξ : ℝ} {T : Set ℂ}
+  {κ : Type u_2} [Fintype κ] {Q : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  {hp : PolynomialWigner.SelfAdjointPolynomial p} {X : Fin k → Matrix (Fin N) (Fin N) ℂ}
+  {hX : ∀ (i : Fin k), (X i).conjTranspose = X i} {b : PolynomialWigner.BoundaryData (Fintype.card κ)}
+  {V : PolynomialWigner.Paper45.Lifted (Fintype.card κ) N} {B : ℝ}
+  (a : PolynomialWigner.Paper45.Micro hp Q E b T ξ R C M L X hX) (hc : 1 ≤ C) (hm : 0 < M) (hx : 0 < ξ)
+  (hx' : ξ < 1 / 10) (hh : PolynomialWigner.Paper45.refHeight N ≤ PolynomialWigner.Paper45.etaStar N / 2) (hb : 0 < B)
+  (hj : 0 < J) (hv : PolynomialWigner.Paper45.GlobalBounds V J)
+  (h :
+    PolynomialWigner.Paper45.Background Q β X V (PolynomialWigner.Paper45.eigen hp X hX) E b T ξ
+      (PolynomialWigner.Paper45.bgCost Q b B C M ξ)) :
+  let x := PolynomialWigner.Paper45.eigen hp X hX;
+  PolynomialWigner.Paper45.Corrected Q β X x E b T
+    (PolynomialWigner.Paper45.correctionPrice Q b B C M J ξ *
+      PolynomialWigner.Paper45.corrRate N ξ (PolynomialWigner.Paper45.win x E b V))
+PolynomialWigner.Paper45.Profiles.reduction.{u_1, u_2} {N k : ℕ} {β : BourgadeHuang.Beta} {Ω : Type u_1}
+  [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {κ : Type u_2} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (W : PolynomialWigner.WignerInput k β Ω μ) (E : ℝ) {b : PolynomialWigner.BoundaryData (Fintype.card κ)}
+  (hr : PolynomialWigner.Paper45.PaperRegular (S.fockSchurRealization hp).dysonData E b) {T : Set ℂ}
+  {ξ R C M L J A B : ℝ} {ω : Ω} (hx : 0 < ξ) (hx' : ξ < 1 / 10) (hb : 0 ≤ B)
+  (g : PolynomialWigner.Paper45.Profiles S hp W E b T ξ R C M L J A B N ω) :
+  PolynomialWigner.Paper45.Reduced S hp W E b T ξ (PolynomialWigner.Paper45.quadraticCost P E b C M B) N ω
+PolynomialWigner.Paper45.gapMean.{u_1, u_2} {k : ℕ} {β : BourgadeHuang.Beta} {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {κ : Type u_2} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (W : PolynomialWigner.WignerInput k β Ω μ) (E : ℝ) {b : PolynomialWigner.BoundaryData (Fintype.card κ)}
+  (hr : PolynomialWigner.Paper45.PaperRegular (S.fockSchurRealization hp).dysonData E b)
+  (L : PolynomialWigner.SpectralRealization W p)
+  (hreal : β = BourgadeHuang.Beta.one → PolynomialWigner.RealCoefficients p) (n : ℕ) (T : Set ℂ) (ht : IsCompact T)
+  (hoff : ∀ w ∈ T, w.im ≠ 0) (c : ℝ) (hc : 0 < c) (hc' : c < 1 / 10) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ∀ w ∈ T,
+      ∀ (v : Fin n → ℂ),
+        (∀ (j : Fin n), v j ∈ T) → ‖∫ (ω : Ω), PolynomialWigner.Paper45.loopGap P hp W E b L N w v ω ∂μ‖ ≤ 2 * ↑N ^ (-c)
+PolynomialWigner.Paper45.signedStripBound {d k : ℕ} {P : PolynomialWigner.Pencil k d} (D : PolynomialWigner.DysonData P)
+  (E : ℝ) (hr : PolynomialWigner.ConditionR D E) :
+  ∃ r L, 0 < r ∧ 0 < L ∧ ∀ (z : ℂ), |z.re - E| ≤ r → z.im ≠ 0 → ‖D.M z‖ ≤ L
+PolynomialWigner.Paper45.uniformControl {k d : ℕ} {P : PolynomialWigner.Pencil k d} {D : PolynomialWigner.DysonData P}
+  {b : PolynomialWigner.BoundaryData d} {E : ℝ} (hreg : PolynomialWigner.Paper45.PaperRegular D E b)
+  (hh : PolynomialWigner.UpperHolomorphic D)
+  (hp : ∀ (z : ℂ), 0 < z.im → (PolynomialWigner.hermitianImag (D.M z)).PosSemidef) :
+  ∃ r h C L, PolynomialWigner.Paper45.UniformControl D E r h C L
+PolynomialWigner.Paper45.assembleTwoPoint {k d : ℕ} {P : PolynomialWigner.Pencil k d} {D : PolynomialWigner.DysonData P}
+  {E r h C L : ℝ} (H : PolynomialWigner.Paper45.UniformControl D E r h C L)
+  (ha : ∀ (z : ℂ), z.im ≠ 0 → DifferentiableAt ℂ D.M z) : ∃ K, PolynomialWigner.Paper45.TwoPoint D E r h K
+PolynomialWigner.Paper45.gueContraction {k d N : ℕ} (P : PolynomialWigner.Pencil k d)
+  (Z : Matrix (Fin N) (Fin N) (PolynomialWigner.InternalMatrix d)) :
+  (↑N)⁻¹ • ∑ r, ∑ i, ∑ j, PolynomialWigner.Paper45.ordered P r i j * Z * PolynomialWigner.Paper45.ordered P r j i =
+    PolynomialWigner.physicalLift (P.variance (PolynomialWigner.physicalBlockMean (↑N)⁻¹ Z))
+PolynomialWigner.Paper45.transposeContraction {k d N : ℕ} (P : PolynomialWigner.Pencil k d)
+  (Z : Matrix (Fin N) (Fin N) (PolynomialWigner.InternalMatrix d)) :
+  (↑N)⁻¹ • ∑ r, ∑ i, ∑ j, PolynomialWigner.Paper45.ordered P r i j * Z * PolynomialWigner.Paper45.ordered P r i j =
+    (↑N)⁻¹ • ∑ r, PolynomialWigner.physicalLift (P.K r) * Z.transpose * PolynomialWigner.physicalLift (P.K r)
+PolynomialWigner.Paper45.orderedTracePair {k d N : ℕ} (P : PolynomialWigner.Pencil k d)
+  (A B : Matrix (Fin N) (Fin N) (PolynomialWigner.InternalMatrix d)) (rev : Bool) :
+  let s :=
+    (↑N)⁻¹ *
+      ∑ r,
+        ∑ i,
+          ∑ j,
+            PolynomialWigner.Paper45.ntr (PolynomialWigner.Paper45.ordered P r i j * A) *
+              PolynomialWigner.Paper45.ntr
+                ((if rev = true then PolynomialWigner.Paper45.ordered P r j i
+                  else PolynomialWigner.Paper45.ordered P r i j) *
+                  B);
+  s = 1 / ↑N ^ 3 * ∑ r, PolynomialWigner.Paper45.pairing (P.K r) A B rev ∧
+    ‖s‖ ≤
+      (∑ r, PolynomialWigner.matrixHilbertSchmidt (P.K r) ^ 2) / ↑N ^ 3 *
+        (PolynomialWigner.blockHilbertSchmidt A * PolynomialWigner.blockHilbertSchmidt B)
+PolynomialWigner.Paper45.covariancePair.{u_1} {k : ℕ} {β : BourgadeHuang.Beta} {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} (W : PolynomialWigner.WignerInput k β Ω μ) {d N : ℕ} (P : PolynomialWigner.Pencil k d)
+  (A B : Matrix (Fin N) (Fin N) (PolynomialWigner.InternalMatrix d)) (V : ℝ) (hV : 0 ≤ V)
+  (hv : ∀ (r : Fin k) (i : Fin N), W.diagonalVarianceProfile N r i ≤ V) :
+  ‖PolynomialWigner.physicalBlockMean (↑N)⁻¹ (W.actualCovarianceError P N A * B)‖ ≤
+    ((↑N)⁻¹ ^ 2 * (V + 3) * ∑ r, ‖P.K r‖ ^ 2) *
+      (√(PolynomialWigner.physicalBlockEnergy A) * √(PolynomialWigner.physicalBlockEnergy B))
+PolynomialWigner.Paper45.Cycle.parity.{u_1} {α : Type u_1} (c : PolynomialWigner.Paper45.Cycle α) :
+  PolynomialWigner.Paper45.offCount c.links % 2 = c.insertions % 2
+PolynomialWigner.Paper45.cycleGain {N d : ℕ} {η C w : ℝ} (K : PolynomialWigner.InternalMatrix d)
+  (c : PolynomialWigner.Paper45.Cycle (PolynomialWigner.Paper45.Blocks d N)) (hc : 1 ≤ C)
+  (h : PolynomialWigner.Paper45.Weights η C c.links w) (hn : c.insertions % 2 = 1) :
+  (PolynomialWigner.Paper45.total fun i j =>
+      ‖PolynomialWigner.Paper45.ntr (PolynomialWigner.Paper45.cycleMatrix K i j c)‖) ≤
+    PolynomialWigner.Paper45.siteGain N η *
+      (PolynomialWigner.Paper45.dimC d *
+        ((↑N)⁻¹ * ((‖K‖ * PolynomialWigner.Paper45.chainConstant d C) ^ c.insertions * w)))
+PolynomialWigner.Paper45.higherBound.{u_1, u_2} {k : ℕ} {β : BourgadeHuang.Beta} {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {κ : Type u_2} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (W : PolynomialWigner.WignerInput k β Ω μ) (E : ℝ)
+  (hr : PolynomialWigner.ConditionR (S.fockSchurRealization hp).dysonData E) :
+  ∃ r,
+    0 < r ∧
+      ∀ (γ : ℝ),
+        0 < γ →
+          γ ≤ 1 →
+            ∀ (M : ℝ) (m n L : ℕ),
+              ∃ H,
+                0 ≤ H ∧
+                  ∀ (D : ℕ),
+                    ∀ᶠ (N : ℕ) in Filter.atTop,
+                      ∀ (z w : ℂ),
+                        PolynomialWigner.Paper45.Pair E r 1 γ N z w →
+                          ∀ (A B : PolynomialWigner.InternalMatrix (Fintype.card κ)),
+                            ‖A‖ ≤ 1 →
+                              ‖B‖ ≤ M →
+                                ‖PolynomialWigner.Paper45.nonlinear W L
+                                      (PolynomialWigner.Paper45.tests P z w A B m n)‖ ≤
+                                  H * PolynomialWigner.Paper45.gainRate N (PolynomialWigner.Paper45.height z w) *
+                                      (PolynomialWigner.Paper45.moment W P N z w A B (m + n) +
+                                        PolynomialWigner.Paper45.psi N (PolynomialWigner.Paper45.height z w) ^
+                                          (m + n)) +
+                                    (↑N ^ D)⁻¹
+PolynomialWigner.Paper45.momentIdentity.{u_1, u_2} {k : ℕ} {β : BourgadeHuang.Beta} {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {κ : Type u_2} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (W : PolynomialWigner.WignerInput k β Ω μ) (E : ℝ)
+  (hr : PolynomialWigner.ConditionR (S.fockSchurRealization hp).dysonData E) :
+  ∃ r,
+    0 < r ∧
+      ∀ (γ : ℝ),
+        0 < γ →
+          γ ≤ 1 →
+            ∀ (M : ℝ) (m n D : ℕ),
+              ∃ H,
+                0 ≤ H ∧
+                  ∀ᶠ (N : ℕ) in Filter.atTop,
+                    ∀ (z w : ℂ),
+                      PolynomialWigner.Paper45.Pair E r 1 γ N z w →
+                        ∀ (A B : PolynomialWigner.InternalMatrix (Fintype.card κ)),
+                          ‖A‖ ≤ 1 →
+                            ‖B‖ ≤ M →
+                              MeasureTheory.Integrable (PolynomialWigner.Paper45.leadingAt W P z w A B N m n) μ ∧
+                                ‖PolynomialWigner.Paper45.weightedMean W P N z w A B m n -
+                                      PolynomialWigner.Paper45.leadMean W P N z w A B m n‖ ≤
+                                  H * PolynomialWigner.Paper45.gainRate N (PolynomialWigner.Paper45.height z w) *
+                                      (PolynomialWigner.Paper45.moment W P N z w A B (m + n) +
+                                        PolynomialWigner.Paper45.psi N (PolynomialWigner.Paper45.height z w) ^
+                                          (m + n)) +
+                                    2 * (↑N ^ D)⁻¹
+PolynomialWigner.Paper45.leadingMean.{u_1, u_2} {k : ℕ} {β : BourgadeHuang.Beta} {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {κ : Type u_2} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (W : PolynomialWigner.WignerInput k β Ω μ) (E : ℝ)
+  (hr : PolynomialWigner.ConditionR (S.fockSchurRealization hp).dysonData E) :
+  ∃ r,
+    0 < r ∧
+      ∀ (γ : ℝ),
+        0 < γ →
+          γ ≤ 1 →
+            ∀ (M : ℝ) (m n : ℕ),
+              ∃ H,
+                0 ≤ H ∧
+                  ∀ (D : ℕ),
+                    ∀ᶠ (N : ℕ) in Filter.atTop,
+                      ∀ (z w : ℂ),
+                        PolynomialWigner.Paper45.Pair E r 1 γ N z w →
+                          ∀ (A B : PolynomialWigner.InternalMatrix (Fintype.card κ)),
+                            ‖A‖ ≤ 1 →
+                              ‖B‖ ≤ M →
+                                ‖PolynomialWigner.Paper45.leadMean W P N z w A B m n‖ ≤
+                                  H *
+                                      (PolynomialWigner.Paper45.psi N (PolynomialWigner.Paper45.height z w) *
+                                          PolynomialWigner.Paper45.moment W P N z w A B (m + n) +
+                                        PolynomialWigner.Paper45.psi N (PolynomialWigner.Paper45.height z w) ^ 2 *
+                                          PolynomialWigner.Paper45.moment W P N z w A B (m + n - 1)) +
+                                    (↑N ^ D)⁻¹
+PolynomialWigner.Paper45.momentCore.{u_1, u_2} {k : ℕ} {β : BourgadeHuang.Beta} {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {κ : Type u_2} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (W : PolynomialWigner.WignerInput k β Ω μ) (E : ℝ)
+  (hr : PolynomialWigner.ConditionR (S.fockSchurRealization hp).dysonData E) :
+  ∃ r,
+    0 < r ∧
+      ∀ (γ : ℝ),
+        0 < γ →
+          γ ≤ 1 →
+            ∀ (M : ℝ) (j : ℕ),
+              ∃ K,
+                0 < K ∧
+                  ∀ᶠ (N : ℕ) in Filter.atTop,
+                    ∀ (z w : ℂ),
+                      PolynomialWigner.Paper45.Pair E r 1 γ N z w →
+                        ∀ (A B : PolynomialWigner.InternalMatrix (Fintype.card κ)),
+                          ‖A‖ ≤ 1 →
+                            ‖B‖ ≤ M →
+                              MeasureTheory.Integrable
+                                  (fun ω => ‖PolynomialWigner.Paper45.Yobs W P N z w A B ω‖ ^ (2 * j)) μ ∧
+                                PolynomialWigner.Paper45.moment W P N z w A B (2 * j) ≤
+                                  K * PolynomialWigner.Paper45.psi N (PolynomialWigner.Paper45.height z w) ^ (2 * j)
+PolynomialWigner.Paper45.sourceEvent.{u_1, u_2} {k : ℕ} {β : BourgadeHuang.Beta} {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {κ : Type u_2} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (W : PolynomialWigner.WignerInput k β Ω μ) (E : ℝ)
+  (hr : PolynomialWigner.ConditionR (S.fockSchurRealization hp).dysonData E) :
+  ∃ r K,
+    0 < r ∧
+      0 ≤ K ∧
+        ∀ (γ ε : ℝ),
+          0 < γ →
+            γ ≤ 1 →
+              0 < ε →
+                ∃ G,
+                  PolynomialWigner.Paper45.HighProbability μ G ∧
+                    ∀ (N : ℕ),
+                      0 < N →
+                        ∀ ω ∈ G N,
+                          ∀ (z w : ℂ),
+                            PolynomialWigner.Paper45.Pair E r 1 γ N z w →
+                              ∀ (A : PolynomialWigner.InternalMatrix (Fintype.card κ)),
+                                ‖A‖ ≤ 1 →
+                                  ‖PolynomialWigner.Paper45.source P (fun a => W.X N a ω) z w A‖ ≤
+                                    K * ↑N ^ ε * PolynomialWigner.Paper45.psi N (PolynomialWigner.Paper45.height z w)
+PolynomialWigner.Paper45.twoEvent.{u_1, u_2} {k : ℕ} {β : BourgadeHuang.Beta} {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {κ : Type u_2} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (W : PolynomialWigner.WignerInput k β Ω μ) (E : ℝ) {b : PolynomialWigner.BoundaryData (Fintype.card κ)}
+  (hr : PolynomialWigner.Paper45.PaperRegular (S.fockSchurRealization hp).dysonData E b) :
+  let D := (S.fockSchurRealization hp).dysonData;
+  ∃ r h K L C R,
+    PolynomialWigner.Paper45.TwoPoint D E r h K ∧
+      0 < L ∧
+        1 ≤ C ∧ (∀ (z : ℂ), |z.re - E| ≤ r → z.im ≠ 0 → ‖D.M z‖ ≤ L) ∧ PolynomialWigner.Paper45.Joint W D E r h C R
+PolynomialWigner.Paper45.meanStrip.{u_1, u_2} {k : ℕ} {β : BourgadeHuang.Beta} {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {κ : Type u_2} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (W : PolynomialWigner.WignerInput k β Ω μ) (E : ℝ) {b : PolynomialWigner.BoundaryData (Fintype.card κ)}
+  (hr : PolynomialWigner.Paper45.PaperRegular (S.fockSchurRealization hp).dysonData E b) :
+  let D := (S.fockSchurRealization hp).dysonData;
+  ∃ r h K,
+    PolynomialWigner.Paper45.TwoPoint D E r h K ∧
+      PolynomialWigner.Paper45.TwoLaw W D E r h ∧ PolynomialWigner.Paper45.MeanLaw W D E r h
+PolynomialWigner.Paper45.windowError_eq_sum.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] {N : ℕ} (x : Fin N → ℝ)
+  (η : ℝ) (V : Matrix (α × Fin N) (Fin N) ℂ) (Q : Matrix α α ℂ) (o : α)
+  (hV : ∀ (i j : Fin N), PolynomialWigner.physicalOverlap V i j o o = if i = j then 1 else 0) :
+  PolynomialWigner.Paper45.windowError x η V Q o =
+    ∑ a, ∑ b, PolynomialWigner.Paper45.testMass x η V (PolynomialWigner.regularCoordinate Q o a b)
+PolynomialWigner.Paper45.actualWindowError_le.{u_2} {N : ℕ} {κ : Type u_2} [Fintype κ] [DecidableEq κ] {k : ℕ}
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (X : Fin k → Matrix (Fin N) (Fin N) ℂ) (hX : ∀ (r : Fin k), (X r).conjTranspose = X r) (z : ℂ)
+  (Q : PolynomialWigner.InternalMatrix (Fintype.card κ)) (hN : 0 < N) (hη : z.im = PolynomialWigner.Paper45.etaStar N) :
+  PolynomialWigner.Paper45.windowError (fun i => ⋯.eigenvalues i - z.re) (PolynomialWigner.Paper45.etaStar N)
+      (S.overlapEigenvectors hp X hX) Q 0 ≤
+    4 * ↑N ^ (-1 / 5) *
+      ∑ a,
+        ∑ b,
+          let G := (P.evaluate z X)⁻¹;
+          let B := (PolynomialWigner.regularCoordinate Q 0 a b).kronecker 1;
+          (PolynomialWigner.hermitianImag G * B * PolynomialWigner.hermitianImag G * B.conjTranspose).trace.re / ↑N
+PolynomialWigner.Paper45.windowMean.{u_1, u_2} {k : ℕ} {β : BourgadeHuang.Beta} {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {κ : Type u_2} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (W : PolynomialWigner.WignerInput k β Ω μ) (E : ℝ) {b : PolynomialWigner.BoundaryData (Fintype.card κ)}
+  (hr : PolynomialWigner.Paper45.PaperRegular (S.fockSchurRealization hp).dysonData E b) (ξ : ℝ) (hx : 0 < ξ) :
+  ∃ L,
+    0 ≤ L ∧
+      ∀ᶠ (N : ℕ) in Filter.atTop,
+        ∫ (ω : Ω), PolynomialWigner.Paper45.actualError S hp W E b.P N ω ∂μ ≤ L * ↑N ^ (-1 / 5 + ξ)
+PolynomialWigner.Paper45.Intensity.stationary (q : ℚ) (hq : 0 < q) (t : ℝ) :
+  MeasureTheory.Measure.map (PolynomialWigner.Paper45.Intensity.shift t) (PolynomialWigner.Paper45.Intensity.law q hq) =
+    PolynomialWigner.Paper45.Intensity.law q hq
+PolynomialWigner.Paper45.Intensity.factorValue (q : ℚ) (hq : 0 < q) :
+  ↑(PolynomialWigner.Paper45.Intensity.factor q hq) * Real.pi = 1
+PolynomialWigner.Paper45.sineMeanMeasure (q : ℚ) (hq : 0 < q) :
+  PolynomialWigner.Paper45.Intensity.meanMeasure q hq = (ENNReal.ofReal Real.pi)⁻¹ • MeasureTheory.volume
+PolynomialWigner.Paper45.sineIntensity (q : ℚ) (hq : 0 < q) (a b : ℝ) (hab : a ≤ b) :
+  ∫ (ξ : BourgadeHuang.LocalCountingMeasure),
+      (ξ.measure (Set.Icc a b)).toReal ∂↑(BourgadeHuang.RationalBulk.sineBetaLaw q hq) =
+    (b - a) / Real.pi
+PolynomialWigner.Paper45.characterizationWithIntensity.{u_1} (q : ℚ) (hq : 0 < q) {Ω : Type u_1} [MeasurableSpace Ω]
+  (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (X : ℕ → Ω → BourgadeHuang.AnchoredCountingState)
+  (hX : ∀ (N : ℕ), Measurable (X N)) (hm : ∀ (N q : ℕ), MeasureTheory.Integrable (fun ω => ‖(↑(X N ω)).2‖ ^ q) μ)
+  (h : PolynomialWigner.Paper45.BH.UniformLoops μ (↑q) X) :
+  BourgadeHuang.VagueLawConverges μ (fun N ω => (↑(X N ω)).1) ↑(BourgadeHuang.RationalBulk.sineBetaLaw q hq) ∧
+    ∀ (a b : ℝ),
+      a ≤ b →
+        ∫ (ξ : BourgadeHuang.LocalCountingMeasure),
+            (ξ.measure (Set.Icc a b)).toReal ∂↑(BourgadeHuang.RationalBulk.sineBetaLaw q hq) =
+          (b - a) / Real.pi
+PolynomialWigner.Paper45.physicalLoops.{u} {k : ℕ} (p : PolynomialWigner.NCPolynomial k) :
+  PolynomialWigner.Paper45.PhysicalLoops p
+PolynomialWigner.Paper45.bulkWithIntensity.{u} {k : ℕ} (p : PolynomialWigner.NCPolynomial k)
+  (hp : PolynomialWigner.SelfAdjointPolynomial p) (hnc : PolynomialWigner.Noncomposite p) :
+  ∃ T,
+    T.Finite ∧
+      ∀ (β : BourgadeHuang.Beta),
+        (β = BourgadeHuang.Beta.one → PolynomialWigner.RealCoefficients p) →
+          ∀ E ∉ T,
+            ∀ (y : ℝ),
+              PolynomialWigner.Paper45.BulkAt p hp E y →
+                ∀ (Ω : Type u) [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                  [inst_1 : MeasureTheory.IsProbabilityMeasure μ] (W : PolynomialWigner.WignerInput k β Ω μ),
+                  let ν := ↑(BourgadeHuang.RationalBulk.sineBetaLaw (PolynomialWigner.betaRational β) ⋯);
+                  BourgadeHuang.VagueLawConverges μ
+                      (PolynomialWigner.canonicalScaledProcess (PolynomialWigner.canonicalSpectralRealization W p hp) E
+                          (Real.pi * PolynomialWigner.fockSpectralDensity p hp E)).configuration
+                      ν ∧
+                    ∀ (a b : ℝ),
+                      a ≤ b →
+                        ∫ (ξ : BourgadeHuang.LocalCountingMeasure), (ξ.measure (Set.Icc a b)).toReal ∂ν =
+                          (b - a) / Real.pi
+PolynomialWigner.Paper45.replacementDisk.{u_1} {k : ℕ} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+  {P : PolynomialWigner.Pencil k (Fintype.card κ)} {p : PolynomialWigner.NCPolynomial k}
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p) {R C : ℝ} (hc : 1 ≤ C) :
+  ∃ ρ D L,
+    0 < ρ ∧
+      0 ≤ D ∧
+        1 ≤ L ∧
+          ∀ (N : ℕ) [inst : NeZero N] (a : PolynomialWigner.EntryIndex k N) (y : PolynomialWigner.OtherEntry a → ℂ)
+            (z x w : ℂ) (t : ℝ),
+            0 ≤ t →
+              t ≤ ρ →
+                z.im ≠ 0 →
+                  |z.im| ≤ 1 →
+                    ‖x‖ ≤ t →
+                      ‖w‖ ≤ 2 * t →
+                        (∀ (s : Fin k), ‖PolynomialWigner.Paper45.frozen a y x s‖ ≤ R) →
+                          (∀ (i j : Fin N), ‖P.physicalResolvent z (PolynomialWigner.Paper45.frozen a y x) i j‖ ≤ C) →
+                            (∀ (i j : Fin N),
+                                ‖P.physicalResolvent z (PolynomialWigner.Paper45.frozen a y w) i j -
+                                      P.physicalResolvent z (PolynomialWigner.Paper45.frozen a y x) i j‖ ≤
+                                  D * t) ∧
+                              (∀ (s : Fin k), ‖PolynomialWigner.Paper45.frozen a y w s‖ ≤ R + 6) ∧
+                                PolynomialWigner.Paper45.PriorBounds
+                                    (P.evaluate z (PolynomialWigner.Paper45.frozen a y w))⁻¹ |z.im| L ∧
+                                  PolynomialWigner.Paper45.PriorBounds
+                                    (P.evaluate z (PolynomialWigner.Paper45.frozen a y w))⁻¹.conjTranspose |z.im| L
+PolynomialWigner.Paper45.radius_small {ε : ℝ} (he : ε < 1 / 4) :
+  Filter.Tendsto (PolynomialWigner.Paper45.entryRadius ε) Filter.atTop (nhds 0)
+PolynomialWigner.Paper45.directions {k d N : ℕ} (P : PolynomialWigner.Pencil k d) (a : PolynomialWigner.EntryIndex k N)
+  (b : Bool) :
+  let r := a.1;
+  let i := (↑a.2).1;
+  let j := (↑a.2).2;
+  PolynomialWigner.physicalBlocks (P.actualHermitianDirections a b) =
+    if i = j then if b = true then 0 else PolynomialWigner.Paper45.ordered P r i i
+    else
+      if b = true then Complex.I • (PolynomialWigner.Paper45.ordered P r i j - PolynomialWigner.Paper45.ordered P r j i)
+      else PolynomialWigner.Paper45.ordered P r i j + PolynomialWigner.Paper45.ordered P r j i
+PolynomialWigner.Paper45.physicalBoundary {k : ℕ} {p : PolynomialWigner.NCPolynomial k}
+  (L : PolynomialWigner.Paper45.Realization p) (hp : PolynomialWigner.SelfAdjointPolynomial p) (E : ℝ)
+  (hr : PolynomialWigner.ConditionR (PolynomialWigner.Paper45.branch L hp) E) :
+  let D := PolynomialWigner.Paper45.branch L hp;
+  ∃ δ C,
+    0 < δ ∧
+      0 < C ∧
+        PolynomialWigner.Paper45.StripR D E δ C ∧
+          ∀ (x : ℝ),
+            |x - E| < δ →
+              let M := PolynomialWigner.dysonBoundaryValue D x;
+              let Q := PolynomialWigner.hermitianImag M;
+              Filter.Tendsto (fun η => D.M (↑x + ↑η * Complex.I)) (nhdsWithin 0 (Set.Ioi 0)) (nhds M) ∧
+                Filter.Tendsto (fun η => D.M (↑x - ↑η * Complex.I)) (nhdsWithin 0 (Set.Ioi 0))
+                    (nhds (Matrix.conjTranspose M)) ∧
+                  (∀ (η : ℝ), 0 < η → ‖D.M (↑x + ↑η * Complex.I) - M‖ ≤ C ^ 3 * η) ∧
+                    AnalyticAt ℝ (PolynomialWigner.dysonBoundaryValue D) x ∧
+                      IsUnit M ∧
+                        M⁻¹ = L.P.constant ↑x - L.P.variance M ∧
+                          PolynomialWigner.StableWithBound (L.P.stability M M) C ∧
+                            PolynomialWigner.StableWithBound
+                                (L.P.stability (Matrix.conjTranspose M) (Matrix.conjTranspose M)) C ∧
+                              Q = M * L.P.variance Q * Matrix.conjTranspose M ∧
+                                Q = Matrix.conjTranspose M * L.P.variance Q * M ∧
+                                  (Q 0 0).re = Real.pi * PolynomialWigner.fockSpectralDensity p hp x
+PolynomialWigner.Paper45.regularGramLaw.{u_1, u_2} {k : ℕ} {p : PolynomialWigner.NCPolynomial k} {κ : Type u_1}
+  [Fintype κ] [DecidableEq κ] {P : PolynomialWigner.Pencil k (Fintype.card κ)} {β : BourgadeHuang.Beta} {Ω : Type u_2}
+  [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]
+  (S : P.PolynomialSchurRealization p) (hp : PolynomialWigner.SelfAdjointPolynomial p)
+  (W : PolynomialWigner.WignerInput k β Ω μ) (E : ℝ) {b : PolynomialWigner.BoundaryData (Fintype.card κ)}
+  (hr : PolynomialWigner.Paper45.PaperRegular (S.fockSchurRealization hp).dysonData E b) :
+  let D := (S.fockSchurRealization hp).dysonData;
+  ∃ r h,
+    PolynomialWigner.Paper45.ValidStrip D E r h ∧
+      PolynomialWigner.Paper45.TwoLaw W D E r h ∧
+        ∀ (γ ε : ℝ),
+          0 < γ →
+            γ ≤ 1 →
+              0 < ε →
+                ∃ G,
+                  PolynomialWigner.Paper45.HighProbability μ G ∧
+                    ∀ᶠ (N : ℕ) in Filter.atTop,
+                      ∀ ω ∈ G N,
+                        ∀ (z w : ℂ),
+                          PolynomialWigner.Paper45.Pair E r h γ N z w →
+                            ∀ (A : PolynomialWigner.InternalMatrix (Fintype.card κ)),
+                              PolynomialWigner.Paper45.Test D z.re A →
+                                let Y := PolynomialWigner.Paper45.fullPair P (fun i => W.X N i ω) z w A;
+                                (Y * Y.conjTranspose).trace.re / ↑N ≤
+                                  ↑N ^ ε / PolynomialWigner.Paper45.height z w ^ 2 *
+                                    (1 + PolynomialWigner.Paper45.psi N (PolynomialWigner.Paper45.height z w))
