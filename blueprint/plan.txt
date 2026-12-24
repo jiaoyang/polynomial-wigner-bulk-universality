@@ -1,0 +1,39 @@
+2.7|Adapt|Linearization|levelInvariant||Apply the two rank-one shift equivalences to the normalized descriptor. Prove the scalar denominator is nonzero at both levels.
+2.8|Extend|Linearization|noCommonKernel|2.7|Generalize to the input pencil. Use observability on the first-coordinate kernel, then nilpotence of the auxiliary tuple. Keep nonconstancy.
+2.9|Extend|Linearization|minimalExists|2.7|Return the same pencil with a polynomial Schur certificate, descriptor minimality and conditional reality of all coefficients. Cover the empty auxiliary type.
+2.10|Extend|Schur|schurIdentities||Bundle (i) through (v) and prove both signed operator inequalities in (vi) with constants uniform in matrix size.
+3.1|Adapt|PhysicalBranch|physicalMDE|2.10|Use the operator version of Schur inversion and Fock compression. Identify the law, the auxiliary block at infinity and its decay.
+3.6|Adapt|Boundary|boundaryValues|3.1|Package the uniform boundary estimates, actual limits, both fixed-point identities and the scalar density on the interval.
+3.7|Extend|Stability|twoPoint|3.6|Prove all five parts on one strip, including unequal heights, both mixed orders, dual regular tests and the derivative at coincident points.
+3.8|Adapt|Boundary|genericR|3.1|Specialize the existing result for the given Schur realization. Preserve all positive heights and the quantifier over pencils.
+3.9|Adapt|Boundary|irreducibleS|3.6|Expose the Dyson tuple implication and return positive definiteness along with the two exact kernels and the strictly positive trace.
+3.10|New|Determinants|detIdentity||Prove the Schur determinant identity over the generic polynomial ring, then specialize to all complex matrices.
+3.11|Extend|AlgebraicInputs|algebraicInputs||Reuse (a). Prove (c) from all-size invertibility. Give (b) a separate proof over commuting variables. Export three independent declarations.
+3.12|Extend|Determinants|normalizedIrreducible|2.8 3.10 3.11|Run the invariant-flag determinant argument on an arbitrary minimal pencil. Use (b) and (c) and exclude the constant level.
+3.3|Extend|Generic|genericRS|3.8 3.9 3.11 3.12|Start with a fixed arbitrary minimal pencil. Unite the exceptional sets for (R), Bertini and the constant term before selecting energy.
+4.1|Adapt|Ordinary|oneLaw|3.1 3.6|Restrict both signed tail theorems to a common strip. Convert fixed internal norms and retain bounded diagonal variances.
+4.4|Extend|Defect|defectIdentities|3.1 3.7|Unfold the actual block mean and subtract only the GUE covariance. Return the two exact matrix identities.
+4.5|Extend|Ward|priorBounds|2.10 4.1|Construct the common event and all row, column, operator, block and Hilbert--Schmidt bounds, also for adjoints.
+4.6|Extend|Covariance|covarianceIdentities||Translate coordinate directions to ordered insertions. Include both trace-product estimates and the physical partial transpose.
+A.2|Extend|Chains|chainBounds|4.5|Encode chains of lengths one through three with random internal factors. Prove the three weighted bounds before selecting any block.
+A.3|Extend|Jets|derivativeCuts|4.4 A.2|Classify each derivative of P, Y and its conjugate into cyclic main terms and split-trace errors. Keep insertion counts.
+A.4|Extend|Jets|productParity|A.3|Count flips around every cycle and add modulo two over all factors. Keep the selected block off the diagonal for the third cumulant.
+A.1|Extend|Localization|entryRemainder|2.10 4.5 A.3|Prove entry replacement first, then invoke derivative bounds for the localized Taylor remainder. Sum over entries and cover both observables.
+A.5|Rebuild|Higher|higherCumulants|A.1 A.2 A.3 A.4|Prove (a) with the lower moments of Y and (b) without powers for the dual test. Keep the arbitrary tail exponent.
+4.7|New|Moments|fluctuationMoment|4.4 4.5 4.6 A.5|Use (a). Prove the closed even-moment bound with constants depending on the moment order and no exponent loss.
+4.2|Rebuild|TwoLaw|twoLaw|2.10 3.7 4.1 4.4 4.5 4.7|Control the full centered matrix. Use the distinguished trace in the mixed case and a single uniform grid event.
+4.8|Extend|RegularMean|regularHS|2.10 3.7 4.2 4.5|Apply the two signed Ward inequalities and evaluate all reflected terms by the full two-resolvent law and regular stability.
+4.3|Rebuild|RegularMean|regularMean|3.7 4.1 4.2 4.4 4.6 4.8 A.5|Use the bilinear transpose solve and (b). Bound the three error scales after taking the expectation. Prove integrability.
+5.1|Extend|Window|regularCoordinates|2.10|Use windowError_eq_sum. Add regularity, the bound for every test by Hilbert--Schmidt duality, and a basis-independent measurable representation.
+5.4|Adapt|Window|globalOverlaps|2.10|Apply row and column energy estimates to the actual lift. Retain a diagonal term for the operator bound.
+5.2|Rebuild|WeakQUE|weakQUE|2.10 3.7 4.3 5.1|Use actualWindowError_le and expected_four_signs. Supply measurability, integrability, the four signed means and the fixed-coordinate sum.
+6.5|Extend|MicroEvent|microBounds|2.10 4.1|Construct one event for all five assertions and the reference-height estimate. Give independent whole-space moment bounds for products and jets.
+6.4|Extend|SD|schwingerDyson|4.6 6.5|Match the scalar contraction exactly. Remove the diagonal corrections in mean, discharge the real-pencil issue and prove compact uniformity.
+6.6|Rebuild|Profile|profile|3.6 4.1 5.1 5.4 6.5|Keep the diagonal sum of squares. Compare with the reference point at height N to the power minus seven tenths.
+6.7|Extend|Profile|quadraticReduction|3.6 6.5 6.6|Instantiate matrix_quadratic with the two boundary equations and prove the second assertion on the same event.
+6.8|Extend|Corrections|spectralCorrections|2.10 6.5|Prove both spectral identities with explicit background errors for the given pencil. Justify the real contraction for every allowed realization.
+6.9|Rebuild|Corrections|corrections|5.1 5.4 6.5 6.8|Perform the near and far splits on the same event. Include both orientations, repeated points and the three distinct error terms.
+6.1|Rebuild|Loop|loopRate|5.2 6.4 6.5 6.7 6.9|Integrate the eventwise errors against all products and prove LoopRate. The existing stronger rate is a regression check only.
+6.2|Adapt|Characterization|characterization||Use the pinned rational-beta characterization. Match the function model, law, topology and intensity normalization explicitly.
+6.3|Extend|Universality|regularEnergy|3.6 6.1 6.2|Apply the anchored-state bridge and identify the physical scale. Discharge the real-pencil condition without adding noncompositeness.
+1.4|Rebuild|Universality|bulk|2.9 3.3 6.3|Choose one minimal witness before the ensemble and take its exceptional set. Use the regular-energy theorem for the actual scaled point process.

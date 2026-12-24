@@ -1,0 +1,158 @@
+[
+  {
+    "id": "1.4",
+    "tex": "\\begin{theorem}[Bulk universality]\\label{thm:main}\nLet $H_N$ be the polynomial of Wigner matrices as defined in \\cref{def:model}, and suppose $p$ is noncomposite. There is a finite set\n$\\mathcal E_p\\subset\\R$, depending only on $p$, such that for every\nbulk energy $E\\notin\\mathcal E_p$,\n\\begin{equation}\\label{eq:main-pp}\n  \\sum_{\\ell=1}^N\\delta_{N\\pi\\rho(E)(\\lambda_\\ell-E)}\\ \\Longrightarrow\\ \\mathrm{Sine}_\\beta\n\\end{equation}\nin distribution, for the vague topology.\n\\end{theorem}"
+  },
+  {
+    "id": "2.7",
+    "tex": "\\begin{lemma}[Minimality does not depend on the level]\\label{lem:shift}\nIf \\eqref{eq:reciprocal-realization} is minimal for some $E_0\\neq p(0)$, it is minimal for\nevery $E\\neq p(0)$.\n\\end{lemma}"
+  },
+  {
+    "id": "2.8",
+    "tex": "\\begin{lemma}[No common kernel]\\label{lem:no-common-kernel}\nAssume the linearization is minimal and $p$ is nonconstant. Then\n$\\bigcap_{r=1}^k\\ker K_r=\\{0\\}$.\n\\end{lemma}"
+  },
+  {
+    "id": "2.9",
+    "tex": "\\begin{proposition}[Existence]\\label{prop:existence-lin}\nEvery self-adjoint  polynomial $p$ has a linearization in the sense of \\cref{def:linearization}\nwhich is minimal in the sense of \\cref{def:minimal}, with real symmetric $K_r$ if $p$\nhas real coefficients.\n\\end{proposition}"
+  },
+  {
+    "id": "2.10",
+    "tex": "\\begin{lemma}[Schur decomposition]\\label{lem:schur}\nPut\n\\[\n  V:=\\begin{pmatrix}I_N\\\\-D(X)^{-1}b(X)\\end{pmatrix}\\in\\C^{dN\\times N},\\qquad\n  R_\\infty:=\\begin{pmatrix}0&0\\\\0&D(X)^{-1}\\end{pmatrix}\\in M_{dN}(\\C),\n\\]\nwhere $X=(X_1,\\dots,X_k)$ and the block decomposition is $\\C^{dN}=\\C^N\\oplus\\C^{(d-1)N}$.\nBoth are polynomials in $X$ and do not depend on $z$. For $z\\notin\\R$, with $\\eta=\\Im z$:\n\\begin{enumerate}[label=(\\roman*)]\n  \\item $R(z)=R_\\infty+V\\,(H_N-z)^{-1}\\,V^*$.\n  \\item $R_\\infty=R_\\infty^*$, $\\ R_\\infty J=JR_\\infty=0$, $\\ V^*JV=I_N$. The first\n  diagonal block of $R(z)$ is $(H_N-z)^{-1}$; in particular\n  $G_{11}(z)=\\frac1N\\Tr_N(H_N-z)^{-1}$.\n  \\item (Ward identity)\n  $\\Im R(z)=\\eta\\,R(z)JR(z)^*=\\eta\\,R(z)^*JR(z)=V\\,\\Im(H_N-z)^{-1}\\,V^*$.\n  \\item (Resolvent identity) $R(z)-R(w)=(z-w)R(z)JR(w)$ and $\\partial_zR(z)=R(z)JR(z)$.\n  \\item (Spectral decomposition) With the \\emph{lifted eigenvectors} $v_\\ell:=Vu_\\ell$,\n  \\[\n    R(z)=R_\\infty+\\sum_{\\ell=1}^N\\frac{v_\\ell v_\\ell^*}{\\lambda_\\ell-z},\\qquad\n    R(z)JR(z)=\\sum_{\\ell=1}^N\\frac{v_\\ell v_\\ell^*}{(\\lambda_\\ell-z)^2},\\qquad\n    \\langle v_\\ell,Jv_{\\ell'}\\rangle=\\delta_{\\ell\\ell'} .\n  \\]\n  \\item (Ward inequality) On the event $\\{\\max_r\\|X_r\\|\\le C_0\\}$ we have\n  $\\|R_\\infty\\|+\\|V\\|\\le C$, and for $\\eta>0$\n  \\[\n    R(z)R(z)^*\\le C+\\frac{C}{\\eta}\\Im R(z),\\qquad\n    R(z)^*R(z)\\le C+\\frac{C}{\\eta}\\Im R(z).\n  \\]\n  For $\\eta<0$ the same holds with $\\eta$ and $\\Im R(z)$ replaced by $|\\eta|$ and\n  $-\\Im R(z)$ (note $-\\Im R(z)\\ge0$ then).\n\\end{enumerate}\n\\end{lemma}"
+  },
+  {
+    "id": "3.1",
+    "tex": "\\begin{lemma}[MDE]\\label{lem:mde}\n\\begin{enumerate}[label=(\\roman*)]\n  \\item $M$ is analytic on $\\C\\setminus\\R$, $M(\\bar z)=M(z)^*$, and $\\Im M(z)\\ge0$ for\n  $\\Im z>0$.\n  \\item $M_{11}(z)=\\int\\frac{\\mu_p(dx)}{x-z}$.\n  \\item $M(z)$ is invertible and solves the MDE\n  \\begin{equation}\\label{eq:mde}\n    M(z)^{-1}=K_0-zJ-\\cS[M(z)].\n  \\end{equation}\n  \\item As $|z|\\to\\infty$,\\color{blue}{\n  \\[\n    M(z)= M_{\\infty}+O(|z|^{-1}),\\qquad M_{\\infty}:= \\begin{pmatrix}0&0\\\\0&(\\mathrm{id}\\otimes\\tau)[D(s)^{-1}]\\end{pmatrix}\n  \\]}\n  and the matrix $(\\mathrm{id}\\otimes\\tau)[D(s)^{-1}]$ is self-adjoint.\n\\end{enumerate}\n\\end{lemma}"
+  },
+  {
+    "id": "3.3",
+    "tex": "\\begin{proposition}[(R) and (S) are generic]\\label{prop:generic}\nLet $p$ be noncomposite, and fix a minimal linearization of $p$\n(\\cref{prop:existence-lin}). There is a finite set $\\mathcal E_p\\subset\\R$ such that (R)\nand (S) hold at every bulk energy $E\\notin\\mathcal E_p$.\n\\end{proposition}"
+  },
+  {
+    "id": "3.6",
+    "tex": "\\begin{lemma}[Boundary values]\\label{lem:boundary}\nAssume (R) at $E$, with interval $I$ as defined in \\cref{def:RS}. Then we have\n\\begin{enumerate}[label=(\\roman*)]\n  \\item $\\|M(x+\\ii\\eta)-M_+(x)\\|\\le C\\eta$ when $x\\in I$ and $0<\\eta\\le1$. $M_+$ is real\n  analytic on $I$, satisfies \\color{blue}{ the boundary MDE\n  $$M_+(x)^{-1}=K_0-xJ-\\cS[M_+(x)],$$} and the operators\n  $X\\mapsto X-M_\\pm(x)\\cS[X]M_\\pm(x)$ (same sign) are invertible with inverses bounded by $C$.\n  \\item For $x\\in I$,\n  \\begin{equation}\\label{eq:density-identity}\n    Q_x=M_+(x)\\,\\cS[Q_x]\\,M_-(x)=M_-(x)\\,\\cS[Q_x]\\,M_+(x).\n  \\end{equation}\n  In particular $Q_x$ lies in the kernels of $\\cB_{x+\\ii0,x-\\ii0}$ and $\\cB_{x-\\ii0,x+\\ii0}$.\n  \\item $q_x=\\pi\\rho(x)$.\n\\end{enumerate}\n\\end{lemma}"
+  },
+  {
+    "id": "3.7",
+    "tex": "\\begin{lemma}[Two-point stability]\\label{lem:two-point}\nAssume (R) and (S) at $E$. There are a closed interval $I_0\\ni E$ (with $E$ in its\ninterior), $\\eta_0>0$ and $C<\\infty$ such that (R) and (S) hold at every $x\\in I_0$, and the\nfollowing holds uniformly in $x\\in I_0$ and in $z_1,z_2$ with\n\\[\n  \\Re z_1=\\Re z_2=x,\\qquad 0<|\\Im z_1|,|\\Im z_2|\\le\\eta_0 .\n\\]\nLet $\\eta_j:=|\\Im z_j|$, $M_j=M(z_j)$, and $M^{(A)}_{1,2}:=\\cB_{1,2}^{-1}[M_1AM_2]$.\n\\begin{enumerate}[label=(\\roman*)]\n  \\item If $z_1,z_2$ are in the same half plane, then $\\|\\cB_{1,2}^{-1}\\|\\le C$.\n  \\item If $z_1,z_2$ are in different half planes, then $\\|\\cB_{1,2}^{-1}\\|\\le C/(\\eta_1+\\eta_2)$.\n  \\item (Regular observables) If $A$ and \\textcolor{red}{$X$ are regular at $x$,} then\n  \\[\n    \\|M^{(A)}_{1,2}\\|\\le C\\|A\\|,\\qquad \\|(\\cB^t_{1,2})^{-1}[X]\\|\\le C\\|X\\|.\n  \\]\n  \\item (Stability up to the trace) For every $X\\in M_d(\\C)$,\n  $\\ \\|X\\|\\le C\\bigl(\\|\\cB_{1,2}[X]\\|+|\\Tr_d(JX)|\\bigr)$.\n  \\item (Trace identity) For every $A$,\n  \\[\n    \\Tr_d\\bigl(JM^{(A)}_{1,2}\\bigr)=\\Tr_d\\Bigl(A\\,\\frac{M_1-M_2}{z_1-z_2}\\Bigr).\n  \\]\n  When $z_1=z_2=z$, the divided difference is interpreted as $M'(z)$.\n\\end{enumerate}\n\\end{lemma}"
+  },
+  {
+    "id": "3.8",
+    "tex": "\\begin{proposition}\\label{prop:R-generic}\nThere is a finite set $\\mathcal E_R\\subset\\R$ such that (R) holds at every bulk energy\n$E\\notin\\mathcal E_R$.\n\\end{proposition}"
+  },
+  {
+    "id": "3.9",
+    "tex": "\\begin{lemma}\\label{lem:irreucible to (S)}\n  Let $E$ be a bulk energy satisfying the condition (R), with $E\\neq p(0)$.\n  Assume that $\\{(K_0-EJ)^{-1}K_r\\}_{r\\geq 1}$ is irreducible. Then we have $Q_E=\\Im M_+(E)>0$\n  and $\\{M_+(E)K_r\\}_{r\\geq 1}$ is irreducible.\n  Furthermore, condition (S) holds.\n\\end{lemma}"
+  },
+  {
+    "id": "3.10",
+    "tex": "\\begin{lemma}[Determinant identity]\\label{lem:det-identity}\nLet $E\\neq p(0)$. Then for every\n$n\\in\\N$ and every $X\\in M_n(\\C)^k$,\n\\[\n  \\det\\Bigl(I_{dn}-\\sum_{r=1}^k(K_0-EJ)^{-1}K_r\\otimes X_r\\Bigr)=\\det \\left(\\frac{p(X)-E}{p(0)-E}\\right).\n\\]\nIn particular, the two determinants above are equal as polynomials of the matrix entries.\n\\end{lemma}"
+  },
+  {
+    "id": "3.11",
+    "tex": "\\begin{theorem}[Algebraic inputs]\\label{thm:algebraic-inputs}\n\\begin{enumerate}[label=(\\alph*)]\n  \\item (Free Bertini theorem \\cite[Thm.~3.2]{V}) If $p$ is noncomposite, then $p-E$\n  is irreducible for all but finitely many $E\\in\\C$.\n  \\item (\\cite[Theorem~4.3(1)]{HKV}) \n  For $n\\in\\N$ let $\\Omega^{(n)}=(\\Omega^{(n)}_1,\\dots,\\Omega^{(n)}_k)$ be a\ntuple of \\emph{generic} $n\\times n$ matrices, i.e.\\ their $kn^2$ entries are independent\ncommuting variables.\n  Let $f\\in\\C\\langle x_1,\\dots,x_k\\rangle$ be\n  irreducible with $f(0)=1$. Then there is $n_0\\in\\N$ such that $\\det f(\\Omega^{(n)})$\n  is an irreducible polynomial for all $n\\ge n_0$.\n  \\item (\\cite[Corollary~3.4]{KV}) Let\n  $B_1,\\dots,B_k\\in M_m(\\C)$. If $\\det\\bigl(I_{mn}-\\sum_rB_r\\otimes X_r\\bigr)\\neq0$ for\n  all $n\\in\\N$ and all $X\\in M_n(\\C)^k$, then $(B_r)_r$ is jointly nilpotent.\n\\end{enumerate}\n\\end{theorem}"
+  },
+  {
+    "id": "3.12",
+    "tex": "\\begin{proposition}[Irreducibility of the normalized pencil]\\label{prop:irreducible-pencil}\nAssume the linearization is minimal, $E\\in\\R$, $E\\ne p(0)$, and $p-E$ is irreducible. Then the\ntuple $\\bigl((K_0-EJ)^{-1}K_r\\bigr)_{r=1}^k$ is irreducible.\n\\end{proposition}"
+  },
+  {
+    "id": "4.1",
+    "tex": "\\begin{theorem}[One-resolvent local law; \\cite{EKN}]\\label{thm:one-law}\nUniformly in $\\Re z\\in I_0$ and $N^{-1+\\delta}\\le|\\Im z|\\le1$,\n\\[\n  \\max_{i,j}\\|R^{ij}(z)-\\delta_{ij}M(z)\\|\\prec\\frac1{\\sqrt{N|\\Im z|}},\\qquad\n  \\|G(z)-M(z)\\|\\prec\\frac1{N|\\Im z|}.\n\\]\n\\end{theorem}"
+  },
+  {
+    "id": "4.2",
+    "tex": "\\begin{theorem}[Two-resolvent law]\\label{thm:two-law}\nUniformly on \\eqref{eq:domain},\n\\[\n  \\sup_{A\\in M_d(\\mathbb C),\\|A\\|\\le1}\\bigl\\|G^{(A)}_{1,2}-M^{(A)}_{1,2}\\bigr\\|\\prec\\frac1{N\\eta^2}.\n\\]\n\\end{theorem}"
+  },
+  {
+    "id": "4.3",
+    "tex": "\\begin{proposition}[Regular two-resolvent chains in expectation]\\label{prop:regular-exp}\nLet $(z_1,z_2)$ be as in \\eqref{eq:domain}, and let deterministic $A,C$ be regular at $x=\\Re z_j$ with\n$\\|A\\|,\\|C\\|\\le1$. Then for every $\\xi>0$,\n\\[\n  \\Bigl|\\E\\Tr_d\\Bigl(\\bigl(G^{(A)}_{1,2}-M^{(A)}_{1,2}\\bigr)C\\Bigr)\\Bigr|\n  \\le C_\\xi N^\\xi\\Bigl(\\frac1{N^2\\eta^3}+\\frac1{N\\eta^{3/2}}+\\frac1{N^{3/2}\\eta^{5/2}}\\Bigr).\n\\]\n\\end{proposition}"
+  },
+  {
+    "id": "4.4",
+    "tex": "\\begin{lemma}[Exact identities]\\label{lem:defect}\n\\begin{align}\n  \\cB_{z_1}[G_1-M_1]&=M_1\\cS[G_1-M_1](G_1-M_1)+M_1\\pt{\\WR{R_1}},\\label{eq:defect-one}\\\\\n  \\cB_{1,2}\\bigl[G^{(A)}_{1,2}-M^{(A)}_{1,2}\\bigr]\n  &=M_1A(G_2-M_2)+M_1\\cS[G_1-M_1]G^{(A)}_{1,2}\\notag\\\\\n  &\\quad+M_1\\cS\\bigl[G^{(A)}_{1,2}\\bigr](G_2-M_2)+M_1\\pt{\\WR{R_1AR_2}}.\\label{eq:defect-two}\n\\end{align}\n\\end{lemma}"
+  },
+  {
+    "id": "4.5",
+    "tex": "\\begin{lemma}[A priori bounds]\\label{lem:apriori}\nLet $\\Omega$ be the event where $\\max_r\\|X_r\\|\\le C_0$ and\n$\\max_{i,j}\\|R^{ij}(z_j)\\|+\\|G_j\\|\\le C$ for $j=1,2$. Then $\\Omega$ holds with\noverwhelming probability. And on the event $\\Omega$, for all $A,B\\in M_d(\\C)$ with $\\|A\\|,\\|B\\|\\le1$, we have the following bounds\n\\begin{enumerate}[label=(\\roman*)]\n  \\item $\\|R_j\\|\\le C/\\eta_j$, $\\|R_j\\|_\\HS^2\\le CN/\\eta_j$, and for every $i$,\n  $\\sum_k\\|R_j^{ik}\\|_\\HS^2+\\sum_k\\|R_j^{ki}\\|_\\HS^2\\le C/\\eta_j$;\n  \\item $\\|(R_1A\\otimes I_NR_2)^{ij}\\|\\le C/\\sqrt{\\eta_1\\eta_2}$,\n  $\\|R_1A\\otimes I_NR_2\\|_\\HS\\le C\\sqrt N\\,\\eta^{-3/2}$, and\n  $\\|G^{(A)}_{1,2}\\|\\le C/\\sqrt{\\eta_1\\eta_2}\\le C/\\eta$;\n  \\item $\\|(R_1A\\otimes I_NR_2B\\otimes I_NR_3)^{ij}\\|\\le C\\eta^{-2}$ for $R_3\\in\\{R_1,R_2\\}$.\n\\end{enumerate}\n\\end{lemma}"
+  },
+  {
+    "id": "4.6",
+    "tex": "\\begin{lemma}[Covariance identities]\\label{lem:covariance}\nFor $Z,Z_1,Z_2\\in M_d(\\C)\\otimes M_N(\\C)$:\n\\begin{align}\n  \\frac1N\\sum_{r,i,j}\\Delta_{r,ij}\\,Z\\,\\Delta_{r,ji}&=\\cS\\bigl[\\pt{Z}\\bigr],\\label{eq:cov-main}\\\\\n  \\frac1N\\sum_{r,i,j}\\Delta_{r,ij}\\,Z\\,\\Delta_{r,ij}&=\\frac1N\\sum_rK_rZ^\\Gamma K_r,\\label{eq:cov-transpose}\\\\\n  \\ntr\\bigl(\\Delta_{r,ij}Z\\bigr)&=\\frac1N\\Tr_d\\bigl(K_rZ^{ji}\\bigr).\\label{eq:cov-bilinear}\n\\end{align}\nConsequently\n\\[\n  \\begin{aligned}\n  \\Bigl|\\frac1N\\sum_{r,i,j}\\ntr(\\Delta_{r,ij}Z_1)\\,\\ntr(\\Delta_{r,ji}Z_2)\\Bigr|\n  &=\\Bigl|\\frac1{N^3}\\sum_r\\sum_{i,j}\\Tr_d(K_rZ_1^{ji})\\Tr_d(K_rZ_2^{ij})\\Bigr|\\\\\n  &\\le\\frac{C}{N^3}\\|Z_1\\|_\\HS\\|Z_2\\|_\\HS,\n  \\end{aligned}\n\\]\nand the same bound holds with $\\Delta_{r,ij}$ in place of $\\Delta_{r,ji}$.\n\\end{lemma}"
+  },
+  {
+    "id": "4.7",
+    "tex": "\\begin{lemma}[Moments of the fluctuation term]\\label{lem:fluct-moments}\nFor deterministic $A,C\\in M_d(\\C)$ with $\\|A\\|,\\|C\\|\\le1$ and every $p\\in\\N$,\n\\[\n  \\E\\Bigl|\\Zq\\Bigr|^{2p}\\le C_p\\Bigl(\\frac1{N\\eta^2}\\Bigr)^{2p},\n\\]\nuniformly on \\eqref{eq:domain}. \n\\end{lemma}"
+  },
+  {
+    "id": "4.8",
+    "tex": "\\begin{lemma}[HS norm of a regular chain]\\label{lem:regular-HS}\nIf $A$ is regular at $x$ and $\\|A\\|\\le1$, then\n\\[\n  \\ntr\\bigl(R_1AR_2(R_1AR_2)^*\\bigr)\\prec\\frac1{\\eta^2}\\Bigl(1+\\frac1{N\\eta^2}\\Bigr).\n\\]\n\\end{lemma}"
+  },
+  {
+    "id": "5.1",
+    "tex": "\\begin{lemma}[$\\fD_N$ via regular observables]\\label{lem:DN-regular}\nFor $a,b\\in\\{1,\\dots,d\\}$ the matrix $E_{ba}-\\frac{(Q_E)_{ab}}{q_E}J$ is regular at $E$\n(it is $(E_{ba})^\\circ_E$), and\n\\[\n  \\Bigl\\langle v_{\\ell'},\\Bigl(E_{ba}-\\frac{(Q_E)_{ab}}{q_E}J\\Bigr)v_\\ell\\Bigr\\rangle\n  =(Q_{\\ell\\ell'})_{ab}-\\delta_{\\ell\\ell'}\\frac{(Q_E)_{ab}}{q_E}.\n\\]\nConsequently $\\fD_N=\\sum_{a,b=1}^d\\sum_{\\ell,\\ell'\\in I_*}\n|\\langle v_{\\ell'},(E_{ba})^\\circ_Ev_\\ell\\rangle|^2$, and\n\\[\n  \\sum_{\\ell,\\ell'\\in I_*}|\\langle v_{\\ell'},B^\\circ_Ev_\\ell\\rangle|^2\\le d\\,\\|B\\|^2\\,\\fD_N\n  \\qquad\\text{for all }B\\in M_d(\\C).\n\\]\n\\end{lemma}"
+  },
+  {
+    "id": "5.2",
+    "tex": "\\begin{proposition}[Weak QUE]\\label{prop:weak-que}\nFor every $\\xi>0$ there is $C_\\xi$ such that $\\ \\E\\fD_N\\le C_\\xi N^{-1/5+\\xi}$.\n\\end{proposition}"
+  },
+  {
+    "id": "5.4",
+    "tex": "\\begin{lemma}[Global overlap bounds]\\label{lem:global-overlaps}\nOn the event $\\max_r\\|X_r\\|\\le C_0$,\n\\[\n  \\sup_\\ell\\sum_{\\ell'}\\|Q_{\\ell\\ell'}\\|_\\HS^2\\le C,\\qquad\n  \\sup_{\\ell'}\\sum_{\\ell}\\|Q_{\\ell\\ell'}\\|_\\HS^2\\le C,\\qquad \\sup_\\ell\\|Q_\\ell\\|\\le C .\n\\]\n\\end{lemma}"
+  },
+  {
+    "id": "6.1",
+    "tex": "\\begin{proposition}[Microscopic bulk loop equations]\\label{prop:loop}\nFix $p\\ge1$, a compact $\\cK\\subset\\C\\setminus\\R$ and $\\eps>0$. Uniformly in\n$w_1,\\dots,w_p\\in\\cK$ (in any half planes),\n\\begin{equation}\\label{eq:loop}\n  \\begin{aligned}\n  &\\E\\Bigl[\\Bigl(s_N(w_1)^2+1+\\frac{2-\\beta}{\\beta}\\,\\partial_{w_1}s_N(w_1)\\Bigr)\\prod_{j=2}^ps_N(w_j)\\Bigr]\\\\\n  &\\qquad+\\frac2\\beta\\sum_{j=2}^p\\E\\Bigl[\\partial_{w_j}\\frac{s_N(w_1)-s_N(w_j)}{w_1-w_j}\n  \\prod_{\\substack{i=2\\\\i\\ne j}}^ps_N(w_i)\\Bigr]\n  =O\\bigl(N^{-1/10+\\eps}\\bigr).\n  \\end{aligned}\n\\end{equation}\n\\end{proposition}"
+  },
+  {
+    "id": "6.2",
+    "tex": "\\begin{theorem}[Bourgade--Huang {\\cite[Theorem~1.9]{BH}}]\\label{thm:BH}\nLet $\\beta>0$ be rational, and let $s_N$ be random particle-generated Nevanlinna functions\nwith Schwarz reflection and all moments at nonreal points. Suppose that for every $p\\ge1$\nand every compact $\\cK\\subset\\C\\setminus\\R$, the left side of \\eqref{eq:loop} tends to $0$ uniformly in $w_1,\\dots,w_p\\in\\cK$ (including mixed half\nplanes and repeated points). Then the associated point configurations converge in\ndistribution, for the vague topology, to $\\mathrm{Sine}_\\beta$ with intensity $1/\\pi$.\n\\end{theorem}"
+  },
+  {
+    "id": "6.3",
+    "tex": "\\begin{proposition}[Universality at a regular energy]\\label{prop:regular}\nLet $H_N$ be the polynomial of Wigner matrices as defined in \\cref{def:model}, and suppose\na linearization of $p$\n(\\cref{sec:linearization}) satisfies (R) and (S) at the bulk energy $E$. Then\n\\eqref{eq:main-pp} holds at $E$.\n\\end{proposition}"
+  },
+  {
+    "id": "6.4",
+    "tex": "\\begin{proposition}[Schwinger--Dyson equation]\\label{prop:SD}\nFor every $\\eps>0$, uniformly in $w_1,\\dots,w_p\\in\\cK$,\n\\begin{equation}\\label{eq:sde}\n  \\E\\Bigl[\\Bigl(\\Tr_dF_{z(w_1)}(G_1)+\\frac{2-\\beta}{\\beta}\\cT(z(w_1))\\Bigr)\\Pi_2^p\\Bigr]\n  +\\frac2\\beta\\sum_{j=2}^p\\E\\bigl[\\cP_{1j}\\,\\Pi^{(j)}\\bigr]=O(N^{-1/2+\\eps}).\n\\end{equation}\n\\end{proposition}"
+  },
+  {
+    "id": "6.5",
+    "tex": "\\begin{lemma}[A priori bounds at the microscopic scale]\\label{lem:micro-apriori}\nFix $\\xi\\in(0,\\frac1{10})$ and $t_0>0$ small. There is an event $\\Omega_\\xi$ with\n$\\PP(\\Omega_\\xi^c)\\le C_{\\xi,D}N^{-D}$ for all $D$, on which, uniformly in $w\\in\\cK$:\n\\begin{enumerate}[label=(\\roman*)]\n  \\item $\\max_{i,j}\\|R^{ij}(z(w))\\|+\\|G(z(w))\\|+|s_N(w)|\\le CN^\\xi$;\n  \\item $\\#\\{\\ell:|\\lambda_\\ell-E|\\le t\\}\\le CNt$ for $N^{-1+\\xi}\\le t\\le t_0$;\n  \\item $\\sum_{\\ell:|\\lambda_\\ell-E|>t}|\\lambda_\\ell-E|^{-h}\\le C_hNt^{1-h}$ for $h\\ge2$ and\n  $N^{-1+\\xi}\\le t\\le t_0$;\n  \\item $\\sum_\\ell|\\lambda_\\ell-z(w)|^{-1}\\le CN^{1+\\xi}$;\n  \\item $\\max_r\\|X_r\\|\\le C_0$ and $\\max_{r,i,j}|(X_r)_{ij}|\\le N^{-1/2+\\xi}$.\n\\end{enumerate}\nMoreover, all the quantities above have moments bounded polynomially in $N$ on the\nwhole probability space. The same is true of fixed products of resolvent entries,\nnormalized traces, and their matrix-entry derivatives of any fixed order.\n\\end{lemma}"
+  },
+  {
+    "id": "6.6",
+    "tex": "\\begin{lemma}\\label{lem:profile}\nWe recall $\\fD_N$ from \\eqref{eq:DN} and  $\\Omega_\\xi$  from \\Cref{lem:micro-apriori}. On $\\Omega_\\xi$, uniformly in $w\\in\\cK$,\n\\[\n  \\|\\Xi_N(w)\\|\\le C\\fD_N^{1/2}\\bigl(1+|s_N(w)|^{1/2}\\bigr)+CN^{-1/10}\n  \\le CN^{\\xi/2}\\fD_N^{1/2}+CN^{-1/10}.\n\\]\n\\end{lemma}"
+  },
+  {
+    "id": "6.7",
+    "tex": "\\begin{lemma}[Quadratic reduction]\\label{lem:quadratic}\nFor all $s\\in\\C$, $\\ F_E(A_E+sQ_E)=(s^2+1)\\,C_E$. On $\\Omega_\\xi$, uniformly in $w\\in\\cK$,\n\\[\n  \\Bigl|\\Tr_dF_{z(w)}\\bigl(G(z(w))\\bigr)-\\bigl(s_N(w)^2+1\\bigr)\\Tr_dC_E\\Bigr|\n  \\le CN^{2\\xi}\\bigl(\\fD_N^{1/2}+N^{-1/10}\\bigr).\n\\]\n\\end{lemma}"
+  },
+  {
+    "id": "6.8",
+    "tex": "\\begin{lemma}\\label{lem:spectral-corrections}\nOn the event $\\max_r\\|X_r\\|\\le C_0$, with $z_1=z(w_1)$ and $z_j=z(w_j)$, we have\n\\begin{align}\n\\begin{split}\\label{e:TPeq}\\cT(z_1)&=\\frac1{N^2}\\sum_{\\ell,\\ell'}\\frac{\\Tr_d(\\cS[Q_{\\ell\\ell'}]Q_{\\ell\\ell'})}{(\\lambda_\\ell-z_1)(\\lambda_{\\ell'}-z_1)}\n  +O\\Bigl(\\frac1N+\\frac1{N^2}\\sum_\\ell\\frac1{|\\lambda_\\ell-z_1|}\\Bigr)\\qquad(\\beta=1),\\\\\n  \\cP_{1j}&=\\frac1{N^3q_E}\\sum_{\\ell,\\ell'}\\frac{\\Tr_d(\\cS[Q_{\\ell\\ell'}]Q_{\\ell'\\ell})}{(\\lambda_\\ell-z_1)(\\lambda_{\\ell'}-z_j)^2}\n  +O\\Bigl(\\frac1{N^3}\\sum_\\ell\\frac1{|\\lambda_\\ell-z_j|^2}\\Bigr).\n\\end{split}\\end{align}\nOn $\\Omega_\\xi$ both the two error terms above are $O(N^{-1+\\xi})$.\n\\end{lemma}"
+  },
+  {
+    "id": "6.9",
+    "tex": "\\begin{proposition}[Correction terms]\\label{prop:corrections}\nOn $\\Omega_\\xi$, uniformly in $w_1,w_j\\in\\cK$ (where the two $w_i$ can be in the same or different half planes), we have\n\\begin{align*}\n  \\bigl|\\cT(z(w_1))-\\Tr_dC_E\\cdot\\partial_{w_1}s_N(w_1)\\bigr|&\\le C\\bigl(N^{\\xi/2}\\fD_N^{1/2}+\\fD_N+N^{-2/5+\\xi}\\bigr)\\qquad(\\beta=1),\\\\\n  \\bigl|\\cP_{1j}-\\Tr_dC_E\\cdot\\Upsilon_{1j}\\bigr|&\\le C\\bigl(N^{\\xi/2}\\fD_N^{1/2}+\\fD_N+N^{-2/5+\\xi}\\bigr).\n\\end{align*}\n\\end{proposition}"
+  },
+  {
+    "id": "A.1",
+    "tex": "\\begin{lemma}[One-entry perturbations and the remainder]\\label{lem:app-perturbation}\nFix $0<\\epsilon<\\frac14$ and set $t_N:=N^{-1/2+\\epsilon}$. On $\\Omega$, if\n$|(X_r)_{ij}|\\le t_N$, replacing this entry and its conjugate by any $w,\\bar w$ with\n$|w|\\le2t_N$ changes every resolvent block by $O(t_N)$. For a diagonal entry, take\n$w\\in\\R$. In particular, the bounds of \\cref{lem:apriori} remain valid uniformly over\nthese replacements. Consequently, for\n$F=P_{r,ij}\\,\\mathcal Y^{p-1}\\overline{\\mathcal Y}^p$ (or $F=P_{r,ij}$), the remainders\n$\\mathcal R_L$ summed over all entries are $O(N^{-D})$ if $L=L(p,D)$ is large.\n\\end{lemma}"
+  },
+  {
+    "id": "A.2",
+    "tex": "\\begin{lemma}[Chain bounds]\\label{lem:app-chains}\nOn $\\Omega$, for every chain $\\mathcal C$,\n\\[\n  \\max_{x,y}\\|\\mathcal C^{xy}\\|\\le C\\,w(\\mathcal C),\\qquad\n  \\|\\mathcal C\\|_\\HS\\le C\\sqrt{N/\\eta}\\;w(\\mathcal C),\\qquad\n  \\sum_{x,y}\\|\\mathcal C^{xy}\\|\\le CN^2(N\\eta)^{-1/2}\\,w(\\mathcal C).\n\\]\n\\end{lemma}"
+  },
+  {
+    "id": "A.3",
+    "tex": "\\begin{lemma}[Derivatives]\\label{lem:app-derivatives}\nFix $r$ and $i,j$. For $i\\neq j$, take directions\n$s_1,\\dots,s_n\\in\\{ij,ji\\}$; for $i=j$, take $s_1=\\cdots=s_n=ii$. On $\\Omega$:\n\\begin{enumerate}[label=(\\roman*)]\n  \\item For $n\\ge0$, $\\partial_{r,s_1}\\cdots\\partial_{r,s_n}P_{r,ij}$ is a sum of at most\n  $C_n$ terms of the form \\eqref{eq:cyclic-word} with $n+1$ insertions and\n  $\\prod_qw(\\mathcal C_q)\\le C\\eta^{-1}$. Hence $|\\partial^nP_{r,ij}|\\le C_n(N\\eta)^{-1}=C_n\\eta\\Psi$.\n  \\item For $n\\ge1$, $\\partial_{r,s_1}\\cdots\\partial_{r,s_n}\\mathcal Y$ is a sum of at most\n  $C_n$ \\emph{main terms} of the form \\eqref{eq:cyclic-word} with $n$ insertions and\n  $\\prod_qw(\\mathcal C_q)\\le C\\eta^{-2}$, plus error terms bounded by $C_n\\Psi(N\\eta)^{-1}$.\n  Hence $|\\partial^n\\mathcal Y|\\le C_n\\Psi$.\n\\end{enumerate}\nThe same holds for $\\overline{\\mathcal Y}$.\n\\end{lemma}"
+  },
+  {
+    "id": "A.4",
+    "tex": "\\begin{lemma}[Parity]\\label{lem:app-parity}\nLet $i\\ne j$. Consider a product of main terms coming from $\\partial^{a_0}P_{r,ij}$ and from\n$\\partial^{a_q}\\mathcal Y$ or $\\partial^{a_q}\\overline{\\mathcal Y}$, $q=1,\\dots,s$, with\n$a_0+a_1+\\dots+a_s=n$. The number of off-diagonal blocks ($\\mathcal C^{xy}$ with $x\\neq y$)\nin this product has the parity of $n+1$. In particular, if $n=2$ there is at least one\noff-diagonal block.\n\\end{lemma}"
+  },
+  {
+    "id": "A.5",
+    "tex": "\\begin{proposition}\\label{prop:app-cumulants}\n\\begin{enumerate}[label=(\\alph*)]\n  \\item In the expansion of $\\E|\\mathcal Y|^{2p}$ (\\cref{lem:fluct-moments}), the terms\n  with cumulants of order $\\ge3$ are bounded by\n  $C_p\\sum_{s=0}^{2p-1}\\Psi^{s+1}\\E|\\mathcal Y|^{2p-1-s}+O(N^{-D})$.\n  \\item In the expansion of $\\E\\,\\ntr\\bigl(M_1\\WR{R_1AR_2}\\,\\widetilde C\\bigr)$\n  (\\cref{prop:regular-exp}), the terms with cumulants of order $\\ge3$ are\n  $O_\\prec\\bigl(\\frac1{N\\eta^{3/2}}\\bigr)$.\n\\end{enumerate}\n\\end{proposition}"
+  }
+]
