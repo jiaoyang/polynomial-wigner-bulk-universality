@@ -1,5 +1,0 @@
-1540 modules. Skipping 8311 unsafe or partial records.
-Transitive axioms across all theorem constants: #[propext, Quot.sound, Classical.choice]
-PolynomialWigner_Paper 1336, PolynomialWigner 9324, BourgadeHuang 4227
-PASS replayed 14887 theorem constants including 1336 from PolynomialWigner_Paper.
-PASS found all 1138 local library modules in replay.

@@ -1,2 +1,10 @@
-import PolynomialWigner.Main
-import PolynomialWigner.Article
+import PolynomialWigner.AnchoredLawLimit
+import PolynomialWigner.CanonicalScaledProcess
+import PolynomialWigner.CanonicalSpectralRealization
+import PolynomialWigner.FixedWignerOperatorNorm
+import PolynomialWigner.FockSchurInfinityRate
+import PolynomialWigner.LoopEquationsCharacterization
+import PolynomialWigner.PolynomialSchurBoundaryNormalization
+import PolynomialWigner.RealPowerCounting
+
+/-! Support library for the proofs in `PolynomialWigner_Paper`. -/
